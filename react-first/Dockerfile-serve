@@ -1,0 +1,16 @@
+# https://thedkpatel.medium.com/dockerizing-react-application-built-with-vite-a-simple-guide-4c41eb09defa
+
+FROM node:23-alpine
+
+WORKDIR /usr/src/app
+
+COPY package*.json ./
+
+RUN npm install
+
+RUN npm i -g serve
+
+COPY . .
+
+# need run build  (dir dist)  !!!
+CMD [ "serve", "-s", "-n", "dist" ]

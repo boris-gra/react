@@ -1,0 +1,15 @@
+#https://forums.docker.com/t/dockerize-a-react-vite-application/140270/6
+FROM node:23-alpine
+
+WORKDIR /usr/src/app
+
+COPY package*.json ./
+
+RUN npm install
+
+COPY . .
+
+# need run build  (dir dist)  !!!
+ENTRYPOINT ["npm", "run", "preview", "--", "--port=3000", "--host=0.0.0.0"]
+
+#--no-cache  --progress=plain
