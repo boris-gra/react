@@ -6,6 +6,9 @@ export function setupGreed(element) {
             {make: 'Tesla2', model: 'Model Y', price: 64950, electric: true},
             {make: 'Ford2', model: 'F-Series', price: 33850, electric: false},
             {make: 'Toyota2', model: 'Corolla', price: 29600, electric: false},
+            {make: 'Toyota3', model: 'Corolla3', price: 29600, electric: false},
+            {make: 'Toyota3', model: 'Corolla3', price: 29600, electric: false},
+            {make: 'Toyota23', model: 'Corolla3', price: 29600, electric: false},
         ],
         // Column Definitions: Defines the columns to be displayed.
         columnDefs: [{
