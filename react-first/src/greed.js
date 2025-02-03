@@ -8,7 +8,11 @@ export function setupGreed(element) {
             {make: 'Toyota2', model: 'Corolla', price: 29600, electric: false},
         ],
         // Column Definitions: Defines the columns to be displayed.
-        columnDefs: [{field: 'make'}, {field: 'model'}, {field: 'price'}, {field: 'electric'}],
+        columnDefs: [{
+            headerName: "Make & Model",
+            valueGetter: p => p.data.make + " " + p.data.model,
+        },
+            {field: 'make'},{field: 'model'}, { field: "price", valueFormatter: p => '£' + p.value.toLocaleString() }, {field: 'electric'}],
     };
 
     console.log("wwwwwwwww=",element.id)
