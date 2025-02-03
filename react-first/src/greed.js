@@ -12,7 +12,7 @@ export function setupGreed(element) {
             headerName: "Make & Model",
             valueGetter: p => p.data.make + " " + p.data.model,
         },
-            {field: 'make'},{field: 'model'}, { field: "price", valueFormatter: p => '£' + p.value.toLocaleString() }, {field: 'electric'}],
+            {field: 'make', filter: true},{field: 'model', filter: true}, { field: "price", filter: true, valueFormatter: p => '£' + p.value.toLocaleString() }, {field: 'electric', filter: true}],
     };
 
     console.log("wwwwwwwww=",element.id)
