@@ -1,7 +1,5 @@
-'use client';
 // @ts-ignore
-import React, { StrictMode, useState } from "react";
-import { createRoot } from "react-dom/client";
+import React, { useState } from "react";
 
 import type { ColDef } from "ag-grid-community";
 import { AllCommunityModule, ModuleRegistry } from "ag-grid-community";
@@ -18,7 +16,7 @@ interface IRow {
 }
 
 // Create new GridExample component
-const GridExample = () => {
+export const GridExample = () => {
   // Row Data: The data to be displayed.
   const [rowData, setRowData] = useState<IRow[]>([
     { make: "Tesla", model: "Model Y", price: 64950, electric: true },
@@ -53,10 +51,3 @@ const GridExample = () => {
   );
 };
 
-// Render GridExample
-const root = createRoot(document.getElementById("root")!);
-root.render(
-  <StrictMode>
-    <GridExample />
-  </StrictMode>,
-);
