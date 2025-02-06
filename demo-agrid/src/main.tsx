@@ -8,18 +8,12 @@ import {returnJSON} from "./fetchJSON";
 // Render GridExample
 const root = createRoot(document.getElementById("root")!);
 returnJSON(new URL("https://query-gra.koyeb.app/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'"))
-    .then(x => {
+    .then(json => {
             root.render(
                 <StrictMode>
-                    <GridExample json={x}/>
+                    <GridExample json={json}/>
                 </StrictMode>
             )
         }
     );
-
-// fetchJSON(new URL ("https://query-gra.koyeb.app/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'") ,
-//     json => console.log(json) )
-
-// returnJSON(new URL ("https://query-gra.koyeb.app/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'"))
-//     .then(json => console.log(json) )
 
