@@ -1,7 +1,8 @@
 // @ts-ignore
-import React, { StrictMode} from "react";
-import { createRoot } from "react-dom/client";
-import { GridExample } from "./greed";
+import React, {StrictMode} from "react";
+import {createRoot} from "react-dom/client";
+import {GridExample} from "./greed";
+import {fetchJSON} from "./fetchJSON";
 
 // Render GridExample
 const root = createRoot(document.getElementById("root")!);
@@ -10,3 +11,6 @@ root.render(
         <GridExample />
     </StrictMode>,
 );
+
+fetchJSON(new URL ("https://query-gra.koyeb.app/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'") ,
+        json => console.log(json) )
