@@ -9,8 +9,14 @@ import {returnJSON} from "./fetchJSON";
 // console.log(process.env.NODE_ENV)
 // console.log(process.env.VITE_SOME_KEY)
 // console.log(process.env["VITE_SOME_KEY"])
-// const url = "https://query-gra.koyeb.app/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'"
-const url = "https://www.ag-grid.com/example-assets/olympic-winners.json"
+
+// const urlD = "https://query-gra.koyeb.app/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'"
+const urlD = "https://www.ag-grid.com/example-assets/olympic-winners.json"
+
+// https://karoldabrowski.com/blog/getting-parameters-from-url-in-a-react-application/
+const queryParams = new URLSearchParams(window.location.search);
+const url = queryParams.get('url') ?? urlD
+console.log(url);
 
 // Render GridExample
 const root = createRoot(document.getElementById("root")!);
