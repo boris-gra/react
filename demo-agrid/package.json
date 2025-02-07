@@ -8,12 +8,13 @@
   "dependencies": {
     "@types/react": "18",
     "@types/react-dom": "18",
-    "vite": "^6.0.5",
+    "vite": "^6.1.0",
     "ag-grid-community": "33.0.4",
     "ag-grid-enterprise": "33.0.4",
     "ag-grid-react": "^33.0.4",
     "react": "18",
-    "react-dom": "18"
+    "react-dom": "18",
+    "@types/node": "^22.13.1"
   }
 }
 

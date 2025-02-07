@@ -18,6 +18,11 @@ export const GridExample = (json) => {
 
   const defaultColDef: ColDef = {
     flex: 1,
+    minWidth: 50,
+    filter: "agMultiColumnFilter",
+    // filter: "agTextColumnFilter",
+    suppressHeaderMenuButton: true,
+    suppressHeaderContextMenu: true,
   };
 
   // Container: Defines the grid's theme & dimensions.
