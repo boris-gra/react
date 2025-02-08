@@ -1,0 +1,14 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="build demo agreed" type="js.build_tools.npm">
+    <package-json value="$PROJECT_DIR$/demo-agrid/package.json" />
+    <command value="run" />
+    <scripts>
+      <script value="build" />
+    </scripts>
+    <node-interpreter value="project" />
+    <envs>
+      <env name="TEST3" value="22222222222" />
+    </envs>
+    <method v="2" />
+  </configuration>
+</component>
