@@ -1,0 +1,27 @@
+.example-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+#myGrid {
+    flex: 1 1 0px;
+    width: 100%;
+}
+
+.Australia {
+    background-color: yellow;
+}
+.Russia {
+    background-color: #ffe6e6;
+}
+.Canada {
+    background-color: #adebad;
+}
+.sick-days-warning {
+    background-color: #3366cc44;
+}
+
+.sick-days-breach {
+    background-color: #cc333344;
+}

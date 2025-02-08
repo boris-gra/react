@@ -5,6 +5,7 @@ import type { ColDef } from "ag-grid-community";
 import { AllCommunityModule, ModuleRegistry } from "ag-grid-community";
 import { AgGridReact } from "ag-grid-react";
 import {
+  GridOptions,
   themeAlpine,
   themeBalham,
   themeQuartz,
@@ -32,20 +33,37 @@ export const GridExample = (json) => {
     suppressHeaderContextMenu: true,
   };
 
+  const gridOptions: GridOptions = {
+    rowData: rowData,
+    columnDefs: colDefs,
+    defaultColDef: defaultColDef,
+    rowClassRules: {
+      // row style function
+      "Australia":params => params.data.country == "Australia" ,
+      "Russia":params => params.data.country == "Russia" ,
+      "sick-days-warning": params => {
+        const numSickDays = params.data.sickDays;
+        return numSickDays > 4 && numSickDays <= 6;
+      },
+      // row style expression
+      "Canada": "data.country == 'Canada'",
+    },
+  };
+
   // Container: Defines the grid's theme & dimensions.
   return (
     <div style={{ width: "100%", height: "100%" }}>
       <AgGridReact
-        theme={themeBalham}
-        rowData={rowData}
-        columnDefs={colDefs}
-        defaultColDef={defaultColDef}
+        gridOptions = {gridOptions}
+        // rowData={rowData}
+        // columnDefs={colDefs}
+        // defaultColDef={defaultColDef}
         pagination ={true} // divide by page
         paginationAutoPageSize ={true}
+        theme={themeBalham}
         headerHeight ={25}
         rowHeight ={25}
       />
     </div>
   );
 };
-
