@@ -9,6 +9,7 @@ import {
   themeAlpine,
   themeBalham,
   themeQuartz,
+
 } from "ag-grid-community";
 // import { MultiFilterModule } from 'ag-grid-enterprise';
 // ModuleRegistry.registerModules([ MultiFilterModule ]);
@@ -48,6 +49,7 @@ export const GridExample = (json) => {
       // row style expression
       "Canada": "data.country == 'Canada'",
     },
+    onCellDoubleClicked: event => window.navigator.clipboard.writeText(event.data[event.colDef.field]),
   };
 
   // Container: Defines the grid's theme & dimensions.
