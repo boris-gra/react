@@ -1,28 +1,23 @@
-// @ts-ignore
-import React, { useState } from "react";
-
-import type { ColDef } from "ag-grid-community";
-import { AllCommunityModule, ModuleRegistry } from "ag-grid-community";
 import { AgGridReact } from "ag-grid-react";
 import {
+  AllCommunityModule, ModuleRegistry,
+  ColDef,
   GridOptions,
+  RowSelectionOptions,
   themeAlpine,
   themeBalham,
   themeQuartz,
-
 } from "ag-grid-community";
-// import { MultiFilterModule } from 'ag-grid-enterprise';
-// ModuleRegistry.registerModules([ MultiFilterModule ]);
+// @ts-ignore
+import React, { useState,useMemo } from "react";
 
 ModuleRegistry.registerModules([AllCommunityModule]);
 
 // Create new GridExample component
 export const GridExample = (json) => {
-  // Row Data: The data to be displayed.
   const [rowData, setRowData] = useState<Object[]>(json["json"]);
   const colDef = Object.keys(json["json"][0])
       .map(key => new Object({field: key}))
-  // Column Definitions: Defines & controls grid columns.
   const [colDefs, setColDefs] = useState<ColDef<Object>[]>(colDef);
 
   const defaultColDef: ColDef = {
@@ -34,10 +29,22 @@ export const GridExample = (json) => {
     suppressHeaderContextMenu: true,
   };
 
+  const rowSelection = useMemo
+      < RowSelectionOptions | "single" | "multiple" > (() => {
+        return {
+          mode: 'multiRow',
+          checkboxes: true,
+          headerCheckbox: true,
+          enableSelectionWithoutKeys: true,
+          enableClickSelection: true,
+        };
+      }, []);
+
   const gridOptions: GridOptions = {
     rowData: rowData,
     columnDefs: colDefs,
     defaultColDef: defaultColDef,
+    rowSelection:rowSelection,
     rowClassRules: {
       // row style function
       "Australia":params => params.data.country == "Australia" ,
@@ -50,6 +57,16 @@ export const GridExample = (json) => {
       "Canada": "data.country == 'Canada'",
     },
     onCellDoubleClicked: event => window.navigator.clipboard.writeText(event.data[event.colDef.field]),
+    onCellKeyDown: event => {
+      // @ts-ignore
+      console.log(`onCellKeyPress=${event.event.key}`)
+      // @ts-ignore
+      if (event.event.key == "F2")
+        window.open("src/assets/help.html")
+      // @ts-ignore
+      if (event.event.key == "F9")
+        console.log(`onCellKeyPress=${JSON.stringify(event.data)}`)
+    },
   };
 
   // Container: Defines the grid's theme & dimensions.
@@ -57,9 +74,6 @@ export const GridExample = (json) => {
     <div style={{ width: "100%", height: "100%" }}>
       <AgGridReact
         gridOptions = {gridOptions}
-        // rowData={rowData}
-        // columnDefs={colDefs}
-        // defaultColDef={defaultColDef}
         pagination ={true} // divide by page
         paginationAutoPageSize ={true}
         theme={themeBalham}
