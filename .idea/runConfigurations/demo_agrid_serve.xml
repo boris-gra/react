@@ -31,7 +31,9 @@
           <script value="build" />
         </scripts>
         <node-interpreter value="project" />
-        <envs />
+        <envs>
+          <env name="VITE_SOME_KEY" value="wwwwwwwwwwww" />
+        </envs>
       </option>
     </method>
   </configuration>
