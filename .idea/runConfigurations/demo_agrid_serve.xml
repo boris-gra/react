@@ -4,14 +4,6 @@
       <settings>
         <option name="imageTag" value="borisgra/greed:latest" />
         <option name="containerName" value="demo-agrid-serve" />
-        <option name="envVars">
-          <list>
-            <DockerEnvVarImpl>
-              <option name="name" value="VITE_SOME_KEY" />
-              <option name="value" value="111111111111111" />
-            </DockerEnvVarImpl>
-          </list>
-        </option>
         <option name="portBindings">
           <list>
             <DockerPortBindingImpl>
@@ -24,17 +16,7 @@
       </settings>
     </deployment>
     <method v="2">
-      <option name="NpmBeforeRunTask" enabled="true">
-        <package-json value="$PROJECT_DIR$/demo-agrid/package.json" />
-        <command value="run" />
-        <scripts>
-          <script value="build" />
-        </scripts>
-        <node-interpreter value="project" />
-        <envs>
-          <env name="VITE_SOME_KEY" value="wwwwwwwwwwww" />
-        </envs>
-      </option>
+      <option name="RunConfigurationTask" enabled="true" run_configuration_name="build demo agreed" run_configuration_type="js.build_tools.npm" />
     </method>
   </configuration>
 </component>
