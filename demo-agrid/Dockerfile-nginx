@@ -1,6 +1,6 @@
 # Use the official Node.js runtime as the base image
 #https://dev-mus.medium.com/how-to-deploy-a-vite-react-app-using-nginx-server-d7190a29d8cd
-FROM node:23-alpine as build
+FROM node:alpine as build
 
 # Set the working directory in the container
 WORKDIR /app
@@ -25,7 +25,6 @@ COPY --from=build /app/dist /usr/share/nginx/html
 
 COPY --from=build /app/nginx-default.conf /etc/nginx/conf.d
 
-# Expose port 80 for the Nginx server
 EXPOSE 3000
 
 # Start Nginx when the container runs
