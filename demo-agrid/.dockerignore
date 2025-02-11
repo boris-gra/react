@@ -1,5 +1,7 @@
 #https://docs.docker.com/build/concepts/context/#dockerignore-files
-#./build/
+./build/
 ./.git/
 ./.gradle/
 ./node_modules
+#./dist
+npm-debug.log
