@@ -2,7 +2,7 @@
   <configuration default="false" name="demo-agrid-nginx" type="docker-deploy" factoryName="dockerfile" server-name="Docker">
     <deployment type="dockerfile">
       <settings>
-        <option name="imageTag" value="borisgra/greed:latest" />
+        <option name="imageTag" value="borisgra/greed:nginx" />
         <option name="containerName" value="demo-agrid" />
         <option name="portBindings">
           <list>

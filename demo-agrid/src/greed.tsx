@@ -15,6 +15,7 @@ ModuleRegistry.registerModules([AllCommunityModule]);
 
 // Create new GridExample component
 export const GridExample = (json) => {
+  var prevKeyDown
   const [rowData, setRowData] = useState<Object[]>(json["json"]);
   const colDef = Object.keys(json["json"][0])
       .map(key => new Object({field: key}))
@@ -59,13 +60,14 @@ export const GridExample = (json) => {
     onCellDoubleClicked: event => window.navigator.clipboard.writeText(event.data[event.colDef.field]),
     onCellKeyDown: event => {
       // @ts-ignore
-      console.log(`onCellKeyPress=${event.event.key}`)
-      // @ts-ignore
-      if (event.event.key == "F2")
-        window.open("src/assets/help.html")
-      // @ts-ignore
-      if (event.event.key == "F9")
+      var keyDown = event.event.key
+      console.log(`onCellKeyPress=${keyDown}`)
+      if (keyDown == "F2" ||
+          (keyDown == "F1") && prevKeyDown == "Control")
+        window.open("help.html")
+      if (keyDown == "F9")
         console.log(`onCellKeyPress=${JSON.stringify(event.data)}`)
+      prevKeyDown = keyDown
     },
   };
 
