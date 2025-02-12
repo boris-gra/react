@@ -9,6 +9,9 @@
     width: 100%;
 }
 
+.Version {
+    font-size: 10px
+}
 .Australia {
     background-color: yellow;
 }

@@ -1,20 +1,27 @@
-# Use the official Node.js runtime as the base image
 #https://dev-mus.medium.com/how-to-deploy-a-vite-react-app-using-nginx-server-d7190a29d8cd
-FROM node:alpine as build
+FROM node:slim as build
 
-# Set the working directory in the container
+RUN apt-get update && apt-get install -y git
+
+ARG GIT="https://github.com/borisgra/react.git"
+ENV GIT=$GIT
+ARG BRANCH="master"
+ENV BRANCH=$BRANCH
+
+RUN git clone --single-branch --branch $BRANCH $GIT /app
+
 WORKDIR /app
 
-# Copy package.json and package-lock.json to the working directory
 COPY package*.json ./
 
-# Install dependencies
 RUN npm install
 
-# Copy the entire application code to the container
 COPY . .
 
-# Build the React app for production
+RUN echo "export const verCount='$(git rev-list --first-parent --count HEAD)'"  > src/version.tsx  && \
+    echo "export const verShort='$(git rev-parse --verify --short HEAD)'" >> src/version.tsx && \
+    echo "export const currentDate='$(date '+%Y-%m-%d %H:%M:%S')'" >> src/version.tsx
+
 RUN npm run build
 
 # Use Nginx as the production server
@@ -23,9 +30,10 @@ FROM nginx:stable-alpine
 # Copy the built React app to Nginx's web server directory
 COPY --from=build /app/dist /usr/share/nginx/html
 
-COPY --from=build /app/nginx-default.conf /etc/nginx/conf.d
+COPY nginx-default.conf /etc/nginx/conf.d
 
 EXPOSE 3000
 
-# Start Nginx when the container runs
 CMD ["nginx", "-g", "daemon off;"]
+
+#--no-cache  --progress=plain

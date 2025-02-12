@@ -3,6 +3,7 @@ import React, {StrictMode} from "react";
 import {createRoot} from "react-dom/client";
 import {GridExample} from "./greed";
 import {returnJSON} from "./fetchJSON";
+import {verCount,verShort,currentDate} from "./version";
 
 // if (process.env["NODE_ENV"] === 'production')
 //     window.console.log = () => {}  # block all console.log
@@ -21,12 +22,14 @@ const queryParams = new URLSearchParams(window.location.search);
 const url = queryParams.get('url') ?? urlD
 console.log(url);
 
+const version=`ver 0.1.${verCount} ${verShort} compiled ${currentDate}`
 // Render GridExample
 const root = createRoot(document.getElementById("root")!);
 returnJSON(new URL(url))
     .then(json => {
             root.render(
                 <StrictMode>
+                    <div className="Version">{version}</div>
                     <GridExample json={json}/>
                 </StrictMode>
             )
