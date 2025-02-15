@@ -18,7 +18,7 @@ export const menuItemsData: MenuItemData = {
             label: 'Help',
             leftIcon: <Help />,
             rightIcon: <Help />,
-            callback: (event, item) => window.open("public/help.html"),
+            callback: (event, item) => window.open("html/help.html"),
         },
         {
             label: 'Save',

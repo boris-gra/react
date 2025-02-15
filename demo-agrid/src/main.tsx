@@ -51,7 +51,7 @@ returnJSON(new URL(url))
                             ButtonProps={{variant: 'outlined'}}
                             onClick={() => console.log('Clicked')}
                         />
-                        <Help onClick={() => window.open("public/help.html")}/>
+                        <Help onClick={() => window.open("public/html/help.html")}/>
                     </div>
                     <GridExample json={json}/>
                 </StrictMode>
