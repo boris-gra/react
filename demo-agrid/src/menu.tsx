@@ -11,30 +11,39 @@ function Help() {
     />;
 }
 
+function getWindow(url:String) {
+    // console.log(window.location.origin)
+    return window.open(`${window.location.origin}?url=${url}`);
+}
+
 export const menuItemsData: MenuItemData = {
     label: 'menu',
     items: [
         {
             label: 'Help',
-            leftIcon: <Help />,
+            // leftIcon: <Help />,
             rightIcon: <Help />,
-            callback: (event, item) => window.open("html/help.html"),
+            callback: () => window.open("html/help.html"),
         },
         {
-            label: 'Save',
-            callback: (event, item) => console.log('Save clicked', event, item),
+            label: 'Clients',
+            callback: () => getWindow("https://query-gra.koyeb.app/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'"),
         },
         {
-            label: 'Save As (300ms delay)',
+            label: 'BIGQUERY)',
             delay: 300,
             items: [
                 {
-                    label: 'This way delayed 300',
-                    callback: (event, item) => console.log('Save As > Option 1 clicked', event, item),
+                    label: 'Today',
+                    callback: () => getWindow("https://query-gra.koyeb.app/bd/daas_nma/jsonPG/v_history/ and  date(write_date)=current_date  order by id desc"),
                 },
                 {
-                    label: 'Option 2 - disabled',
-                    callback: (event, item) => console.log('Save As > Option 2 clicked', event, item),
+                    label: 'Month',
+                    callback: () => getWindow("https://query-gra.koyeb.app/bd/daas_nma/jsonPG/v_history/ and  date(write_date)>=cast(TO_CHAR(NOW(), 'yyyy-mm-01')as date) order by id desc"),
+                },
+                {
+                    label: 'Year',
+                    callback: () => getWindow(""),
                     disabled: true,
                 },
             ],
@@ -43,22 +52,25 @@ export const menuItemsData: MenuItemData = {
             label: 'Export',
             items: [
                 {
-                    label: 'File Type 1',
+                    label: 'Type 1',
                     items: [
                         {
                             label: 'Option 1',
                             callback: (event, item) => console.log('Export > FT1 > O1 clicked', event, item),
                             sx: { color: '#FF0000' },
+                            disabled: true,
                         },
                         {
-                            label: 'Option 2',
+                            label: 'Option 1',
                             callback: (event, item) => console.log('Export > FT1 > O2 clicked', event, item),
+                            disabled: true,
                         },
                     ],
                 },
                 {
-                    label: 'File Type 2',
+                    label: 'Type 2',
                     callback: (event, item) => console.log('Export > FT2 clicked', event, item),
+                    disabled: true,
                 },
             ],
         },
