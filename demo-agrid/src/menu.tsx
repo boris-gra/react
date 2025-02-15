@@ -13,7 +13,7 @@ function Help() {
 
 function getWindow(url:String) {
     // console.log(window.location.origin)
-    return window.open(`${window.location.origin}?url=${url}`);
+    return window.open(`${window.location.origin}?url=${url}`,"_self");
 }
 
 export const menuItemsData: MenuItemData = {
