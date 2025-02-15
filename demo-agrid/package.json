@@ -13,7 +13,12 @@
     "ag-grid-react": "^33.0.4",
     "react": "18",
     "react-dom": "18",
-    "@types/node": "^22.13.1"
+    "@types/node": "^22.13.1",
+    "mui-nested-menu": "^4.0.1",
+    "@emotion/react": "^11.7.1",
+    "@emotion/styled": "^11.14.0",
+    "@mui/icons-material": "^6.4.4",
+    "@mui/material": "^6.4.4"
   }
 }
 

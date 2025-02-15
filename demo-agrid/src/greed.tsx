@@ -64,7 +64,7 @@ export const GridExample = (json) => {
       console.log(`onCellKeyPress=${keyDown}`)
       if (keyDown == "F2" ||
           (keyDown == "F1") && prevKeyDown == "Control")
-        window.open("help.html")
+        window.open("./help.html")
       if (keyDown == "F9")
         console.log(`onCellKeyPress=${JSON.stringify(event.data)}`)
       prevKeyDown = keyDown

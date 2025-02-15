@@ -9,8 +9,16 @@
     width: 100%;
 }
 
+.nav {background: #66e0ff;height: 30px}
+
 .Version {
-    font-size: 10px
+    font-size: 10px;
+    text-align: right;
+}
+.right {
+    position: absolute;
+    right: 30px;
+    width:300px;
 }
 .Australia {
     background-color: yellow;
