@@ -8,10 +8,6 @@ ENV GIT=$GIT
 ARG BRANCH="master"
 ENV BRANCH=$BRANCH
 
-#https://stackoverflow.com/questions/35134713/disable-cache-for-specific-run-commands
-ADD "https://currentmillis.com/time/minutes-since-unix-epoch.php" skipcache
-RUN git clone --single-branch --branch $BRANCH $GIT /app
-
 WORKDIR /app
 
 COPY package*.json ./
@@ -20,9 +16,16 @@ RUN npm install
 
 COPY . .
 
-RUN echo "export const verCount='$(git rev-list --first-parent --count HEAD)'"  > src/version.tsx  && \
-    echo "export const verShort='$(git rev-parse --verify --short HEAD)'" >> src/version.tsx && \
-    echo "export const currentDate='$(date '+%Y-%m-%d %H:%M:%S')'" >> src/version.tsx
+#https://stackoverflow.com/questions/35134713/disable-cache-for-specific-run-commands
+ADD "https://currentmillis.com/time/minutes-since-unix-epoch.php" skipcache
+RUN git clone --single-branch --branch $BRANCH $GIT /app-git
+
+WORKDIR /app-git
+RUN echo "export const verCount='$(git rev-list --first-parent --count HEAD)'"  > /app/src/version.tsx  && \
+    echo "export const verShort='$(git rev-parse --verify --short HEAD)'" >> /app/src/version.tsx && \
+    echo "export const currentDate='$(date '+%Y-%m-%d %H:%M:%S')'" >> /app/src/version.tsx
+
+WORKDIR /app
 
 RUN npm run build
 
