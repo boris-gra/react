@@ -55,14 +55,14 @@ export const menuItemsData: MenuItemData = {
                     items: [
                         {
                             label: 'Country codes',
-                            callback: (event,item) => getWindow("https://query-gra.koyeb.app/?q=https://query-gra.koyeb.app/bd/vpn-gra/jsonPG/bigquery-public-data.country_codes.country_codes",item.label),
+                            callback: (event,item) => getWindow("https://query-gra.koyeb.app/bd/vpn-gra/jsonPG/bigquery-public-data.country_codes.country_codes",item.label),
                             sx: { color: '#FF0000' },
-                            disabled: true,
+                            disabled: false,
                         },
                         {
                             label: 'Country codes start "A"',
-                            callback: (event,item) => getWindow("https://query-gra.koyeb.app/?q=https://query-gra.koyeb.app/bd/vpn-gra/jsonPG/bigquery-public-data.country_codes.country_codes / and starts_with(alpha_2_code,'A')",item.label),
-                            disabled: true,
+                            callback: (event,item) => getWindow("https://query-gra.koyeb.app/bd/vpn-gra/jsonPG/bigquery-public-data.country_codes.country_codes / and starts_with(alpha_2_code,'A')",item.label),
+                            disabled: false,
                         },
                     ],
                 },
