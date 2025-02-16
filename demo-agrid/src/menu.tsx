@@ -1,19 +1,7 @@
 import {MenuItemData } from 'mui-nested-menu';
 // @ts-ignore
 import React from "react";
-import {height} from "./main";
-
-function Help() {
-    return <img
-        alt={"Help"}
-        src={"img/help.png"}
-        height={height * 0.5}
-    />;
-}
-
-function getWindow(url:String,title:string) {
-    return window.open(`${window.location.origin}?url=${url}&title=${title}`,"_self");
-}
+import {Help,getWindow} from "./suplements";
 
 export const menuItemsData: MenuItemData = {
     label: 'menu',

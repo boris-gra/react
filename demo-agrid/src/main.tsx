@@ -1,10 +1,11 @@
+import {createRoot} from "react-dom/client";
 // @ts-ignore
 import React, {MouseEventHandler, StrictMode} from "react";
-import {createRoot} from "react-dom/client";
-import {GridExample} from "./greed";
-import {returnJSON} from "./fetchJSON";
-import {verCount,verShort,currentDate} from "./version";
 import { NestedDropdown } from 'mui-nested-menu';
+
+import {GridExample} from "./greed";
+import {returnJSON, Help_click} from "./suplements";
+import {verCount,verShort,currentDate} from "./version";
 import {menuItemsData} from "./menu";
 
 // if (process.env["NODE_ENV"] === 'production')
@@ -32,15 +33,6 @@ export const height = 30
 // Render GridExample
 const root = createRoot(document.getElementById("root")!);
 
-function Help(props: { onClick: () => Window }) {
-    return <img
-        alt={"Help"}
-        src={"img/help.png"}
-        title={"help"}
-        height={height}
-        onClick={props.onClick}/>;
-}
-
 returnJSON(new URL(url))
     .then(json => {
             root.render(
@@ -54,7 +46,7 @@ returnJSON(new URL(url))
                             ButtonProps={{variant: 'outlined'}}
                             onClick={() => console.log('Clicked')}
                         />
-                        <Help onClick={() => window.open("public/html/help.html")}/>
+                        <Help_click onClick={() => window.open("public/html/help.html")}/>
                     </div>
                     <GridExample json={json}/>
                 </StrictMode>
