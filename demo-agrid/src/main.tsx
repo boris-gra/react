@@ -22,6 +22,9 @@ const urlD = "https://www.ag-grid.com/example-assets/olympic-winners.json"
 // https://karoldabrowski.com/blog/getting-parameters-from-url-in-a-react-application/
 const queryParams = new URLSearchParams(window.location.search);
 const url = queryParams.get('url') ?? urlD
+const title = queryParams.get('title') ?? "Greed for json"
+document.getElementById("title").innerHTML=title
+console.log(title);
 console.log(url);
 
 const version=`ver 0.1.${verCount} ${verShort} compiled ${currentDate}`

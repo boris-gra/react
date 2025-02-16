@@ -11,9 +11,8 @@ function Help() {
     />;
 }
 
-function getWindow(url:String) {
-    // console.log(window.location.origin)
-    return window.open(`${window.location.origin}?url=${url}`,"_self");
+function getWindow(url:String,title:string) {
+    return window.open(`${window.location.origin}?url=${url}&title=${title}`,"_self");
 }
 
 export const menuItemsData: MenuItemData = {
@@ -27,42 +26,42 @@ export const menuItemsData: MenuItemData = {
         },
         {
             label: 'Clients',
-            callback: () => getWindow("https://query-gra.koyeb.app/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'"),
+            callback: (event,item) => getWindow("https://query-gra.koyeb.app/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'",item.label),
         },
         {
-            label: 'BIGQUERY)',
+            label: 'Soudproofing)',
             delay: 300,
             items: [
                 {
                     label: 'Today',
-                    callback: () => getWindow("https://query-gra.koyeb.app/bd/daas_nma/jsonPG/v_history/ and  date(write_date)=current_date  order by id desc"),
+                    callback: (event,item) => getWindow("https://query-gra.koyeb.app/bd/daas_nma/jsonPG/v_history/ and  date(write_date)=current_date  order by id desc",item.label),
                 },
                 {
                     label: 'Month',
-                    callback: () => getWindow("https://query-gra.koyeb.app/bd/daas_nma/jsonPG/v_history/ and  date(write_date)>=cast(TO_CHAR(NOW(), 'yyyy-mm-01')as date) order by id desc"),
+                    callback: (event,item) => getWindow("https://query-gra.koyeb.app/bd/daas_nma/jsonPG/v_history/ and  date(write_date)>=cast(TO_CHAR(NOW(), 'yyyy-mm-01')as date) order by id desc",item.label),
                 },
                 {
                     label: 'Year',
-                    callback: () => getWindow(""),
+                    callback: (event,item) => getWindow("",item.label),
                     disabled: true,
                 },
             ],
         },
         {
-            label: 'Export',
+            label: 'Bigquery Google',
             items: [
                 {
-                    label: 'Type 1',
+                    label: 'Country',
                     items: [
                         {
-                            label: 'Option 1',
-                            callback: (event, item) => console.log('Export > FT1 > O1 clicked', event, item),
+                            label: 'Country codes',
+                            callback: (event,item) => getWindow("https://query-gra.koyeb.app/?q=https://query-gra.koyeb.app/bd/vpn-gra/jsonPG/bigquery-public-data.country_codes.country_codes",item.label),
                             sx: { color: '#FF0000' },
                             disabled: true,
                         },
                         {
-                            label: 'Option 1',
-                            callback: (event, item) => console.log('Export > FT1 > O2 clicked', event, item),
+                            label: 'Country codes start "A"',
+                            callback: (event,item) => getWindow("https://query-gra.koyeb.app/?q=https://query-gra.koyeb.app/bd/vpn-gra/jsonPG/bigquery-public-data.country_codes.country_codes / and starts_with(alpha_2_code,'A')",item.label),
                             disabled: true,
                         },
                     ],
