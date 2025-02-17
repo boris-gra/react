@@ -38,16 +38,20 @@ returnJSON(new URL(url))
             root.render(
                 <StrictMode>
                     <a className="Version right">{version}</a>
-                    <div className="nav">
-                        <NestedDropdown
-                            // children = {??}
-                            menuItemsData={menuItemsData}
-                            MenuProps={{elevation: 3}}
-                            ButtonProps={{variant: 'outlined'}}
-                            onClick={() => console.log('Clicked')}
-                        />
+                    <nav>
+                        <ul className={"topmenu"}>
+                            <li>
+                                <NestedDropdown
+                                    // children = {??}
+                                    menuItemsData={menuItemsData}
+                                    MenuProps={{elevation: 3}}
+                                    ButtonProps={{variant: 'outlined'}}
+                                    onClick={() => console.log('Clicked')}
+                                />
+                            </li>
+                        </ul>
                         <Help_click onClick={() => window.open("public/html/help.html")}/>
-                    </div>
+                    </nav>
                     <GridExample json={json}/>
                 </StrictMode>
             )
