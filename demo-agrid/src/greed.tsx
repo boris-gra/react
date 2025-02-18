@@ -10,16 +10,28 @@ import {
 } from "ag-grid-community";
 // @ts-ignore
 import React, { useState,useMemo } from "react";
+import {returnJSON} from "./suplements";
 
 ModuleRegistry.registerModules([AllCommunityModule]);
 
+// https://karoldabrowski.com/blog/getting-parameters-from-url-in-a-react-application/
+const queryParams = new URLSearchParams(window.location.search);
+// const urlD = "https://query-gra.koyeb.app/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'"
+const urlD = "https://www.ag-grid.com/example-assets/olympic-winners.json"
+const url = queryParams.get('url') ?? urlD
+const title = queryParams.get('title') ?? "Greed for json"
+document.getElementById("title").innerHTML=title
+console.log(title);
+console.log(url);
+
 // Create new GridExample component
-export const GridExample = (json) => {
+export const GridExample = () => {
+  console.log("GridExample")
   var prevKeyDown
-  const [rowData, setRowData] = useState<Object[]>(json["json"]);
-  const colDef = Object.keys(json["json"][0])
-      .map(key => new Object({field: key}))
-  const [colDefs, setColDefs] = useState<ColDef<Object>[]>(colDef);
+  var gridApi
+
+  const [rowData, setRowData] = useState<Object[]>(null);
+  const [colDefs, setColDefs] = useState<Object[]>(null);
 
   const defaultColDef: ColDef = {
     flex: 1,
@@ -57,6 +69,10 @@ export const GridExample = (json) => {
       // row style expression
       "Canada": "data.country == 'Canada'",
     },
+    onGridReady: params => {
+      gridApi = params.api
+      refresh();
+      } ,
     onCellDoubleClicked: event => window.navigator.clipboard.writeText(event.data[event.colDef.field]),
     onCellKeyDown: event => {
       // @ts-ignore
@@ -66,7 +82,7 @@ export const GridExample = (json) => {
           (keyDown == "F1") && prevKeyDown == "Control")
         window.open("html/help.html")
       if (keyDown == "F9")
-        console.log(`onCellKeyPress=${JSON.stringify(event.data)}`)
+        refresh();
       prevKeyDown = keyDown
     },
   };
@@ -84,4 +100,17 @@ export const GridExample = (json) => {
       />
     </div>
   );
+
+  function refresh() {
+    returnJSON(new URL(url))
+        .then(json => {
+              gridApi.setGridOption("rowData", json)
+              const colDef = Object.keys(json[0])
+                  .map(key => new Object({field: key}))
+              gridApi.setGridOption("columnDefs", colDef)
+              // gridApi.redrawRows()
+            }
+        )
+  }
+
 };
