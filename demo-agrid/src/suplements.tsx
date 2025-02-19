@@ -15,30 +15,19 @@ export async function returnJSON(uri:URL) {
 }
 
 
-export function Help() {
+export function Image_help() {
     return <img
         alt={"Help"}
         src={"img/help.png"}
         height={height * 0.5}
     />;
 }
-
-
-export function Help_click(props: { onClick: () => void }) {
+export function Image_click(props: { srs: string, title: string, height: number, onClick: () => void }) {
     return <img
-        alt={"Help"}
-        src={"img/help.png"}
-        title={"help"}
-        height={height}
-        onClick={props.onClick}/>;
-}
-
-export function Image_click(props: { onClick: () => void }) {
-    return <img
-        alt={"refresh"}
-        src={"img/refresh.png"}
-        title={"refresh"}
-        height={height}
+        alt={props.title}
+        src={props.srs}
+        title={props.title}
+        height={props.height}
         onClick={props.onClick}/>;
 }
 

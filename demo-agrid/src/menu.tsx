@@ -1,7 +1,7 @@
 import {MenuItemData } from 'mui-nested-menu';
 // @ts-ignore
 import React from "react";
-import {Help,newGreed} from "./suplements";
+import {Image_help,newGreed} from "./suplements";
 
 export const menuItemsData: MenuItemData = {
     label: 'menu',
@@ -9,7 +9,7 @@ export const menuItemsData: MenuItemData = {
         {
             label: 'Help',
             // leftIcon: <Help />,
-            rightIcon: <Help />,
+            rightIcon: <Image_help />,
             callback: () => window.open("html/help.html"),
         },
         {
