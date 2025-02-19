@@ -49,7 +49,9 @@ root.render(
                 onClick={() => newGreed("", "")}
             />
         </nav>
-        <GridExample/>
+        <div className="fullscreen" >
+            <GridExample />
+        </div>
     </StrictMode>
 )
 

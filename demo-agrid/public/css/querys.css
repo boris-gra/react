@@ -33,15 +33,15 @@ display: inline-block;
 }
 .fullscreen {
     position: fixed;
-    width: 99%;
-    height: 93%;
-    top: 100;
+    width: 97%;
+    height: 91%;
+    /*top: 100;*/
 }
 .fullscreenWithoutMenu {
     position: fixed;
     width: 99%;
     height: 98%;
-    top: 100;
+    /*top: 100;*/
 }
 .isResizable {
   background: rgba(255, 0, 0, 0.2);
