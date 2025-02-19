@@ -4,7 +4,7 @@ import React, {MouseEventHandler, StrictMode} from "react";
 import {NestedDropdown} from 'mui-nested-menu';
 
 import {GridExample} from "./greed";
-import {Help_click} from "./suplements";
+import {Help_click, Image_click, newGreed} from "./suplements";
 import {verCount, verShort, currentDate} from "./version";
 import {menuItemsData} from "./menu";
 
@@ -36,7 +36,8 @@ root.render(
                     />
                 </li>
             </ul>
-            <Help_click onClick={() => window.open("public/html/help.html")}/>
+            <Help_click onClick={() => window.open("html/help.html")}/>
+            <Image_click onClick={() => newGreed("","")}/>
         </nav>
         <GridExample/>
     </StrictMode>

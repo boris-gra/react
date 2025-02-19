@@ -1,6 +1,7 @@
 import {height} from "./main";
 // @ts-ignore
 import React from "react";
+import {refreshGreed} from "./greed";
 
 export async function suplements(uri:URL, jsonf:Function) {
     const response = await fetch(uri);
@@ -23,7 +24,7 @@ export function Help() {
 }
 
 
-export function Help_click(props: { onClick: () => Window }) {
+export function Help_click(props: { onClick: () => void }) {
     return <img
         alt={"Help"}
         src={"img/help.png"}
@@ -32,8 +33,25 @@ export function Help_click(props: { onClick: () => Window }) {
         onClick={props.onClick}/>;
 }
 
-export function getWindow(url:String, title:string) {
-    return window.open(`${window.location.origin}?url=${url}&title=${title}`,"_self");
+export function Image_click(props: { onClick: () => void }) {
+    return <img
+        alt={"refresh"}
+        src={"img/refresh.png"}
+        title={"refresh"}
+        height={height}
+        onClick={props.onClick}/>;
+}
+
+export function newGreed(url: String, title: string) {
+    const queryParams = new URLSearchParams(window.location.search);
+    const history = queryParams.get('history') ?? queryParams.get('hist') ?? queryParams.get('h')
+    if (history === 'y' || history === 'yes')
+        window.open(`${window.location.origin}?url=${url}&title=${title}&h=y`, "_self");
+    else {
+        if (title != "")
+            document.getElementById("title").innerHTML = title
+        refreshGreed(url)
+    }
 }
 
 // suplements(new URL ("https://query-gra.koyeb.app/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'") ,
