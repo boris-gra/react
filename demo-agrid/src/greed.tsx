@@ -30,7 +30,7 @@ export var refreshGreed: (url) => void = () => {}
 export const GridExample = () => {
   console.log("GridExample")
   var prevKeyDown
-  var gridApi
+  // var gridApi
 
   const defaultColDef: ColDef = {
     flex: 1,
@@ -52,13 +52,10 @@ export const GridExample = () => {
         };
       }, []);
 
-
-  // const [rowData, setRowData] = useState<Object[]>(null);
-  // const [colDefs, setColDefs] = useState<Object[]>(null);
+  const [rowData, setRowData] = useState<Object[]>(null);
+  const [colDefs, setColDefs] = useState<Object[]>(null);
 
   const gridOptions: GridOptions = {
-    // rowData: rowData,
-    // columnDefs: colDefs,
     defaultColDef: defaultColDef,
     rowSelection:rowSelection,
     rowClassRules: {
@@ -72,8 +69,8 @@ export const GridExample = () => {
       // row style expression
       "Canada": "data.country == 'Canada'",
     },
-    onGridReady: params => {
-      gridApi = params.api
+    onGridReady: _ => {
+      // gridApi = params.api
       refresh(urlJson);
       } ,
     onCellDoubleClicked: event => window.navigator.clipboard.writeText(event.data[event.colDef.field]),
@@ -96,6 +93,8 @@ export const GridExample = () => {
     <div style={{ width: "100%", height: "100%" }}>
       <AgGridReact
         gridOptions = {gridOptions}
+        rowData={rowData}
+        columnDefs={colDefs}
         pagination ={true} // divide by page
         paginationAutoPageSize ={true}
         theme={themeBalham}
@@ -110,12 +109,11 @@ export const GridExample = () => {
       url = urlJson
     returnJSON(new URL(url))
         .then(json => {
-          urlJson = url
-              gridApi.setGridOption("rowData", json)
+              urlJson = url
+              setRowData(json)
               const colDef = Object.keys(json[0])
                   .map(key => new Object({field: key}))
-              gridApi.setGridOption("columnDefs", colDef)
-              // gridApi.redrawRows()
+              setColDefs(colDef)
             }
         )
   }
