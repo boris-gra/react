@@ -33,9 +33,9 @@ export const menuItemsData: MenuItemData = {
                     callback: (event,item) => newGreed("https://query-gra.koyeb.app/bd/daas_nma/jsonPG/v_history/ and  date(write_date)>=cast(TO_CHAR(NOW(), 'yyyy-mm-01')as date) order by id desc",item.label),
                 },
                 {
-                    label: 'Year',
-                    callback: (event,item) => newGreed("",item.label),
-                    disabled: true,
+                    label: 'Year (working)',
+                    callback: (event,item) => newGreed("https://query-gra.koyeb.app/bd/daas_nma/jsonPG/v_users_working/   and  date(date_last)>=cast(TO_CHAR(NOW(), 'yyyy-01-01') as date) order by tests_count desc ",item.label),
+                    disabled: false,
                 },
             ],
         },

@@ -23,7 +23,7 @@ RUN git clone --single-branch --branch $BRANCH $GIT /app-git
 WORKDIR /app-git
 RUN echo "export const verCount='$(git rev-list --first-parent --count HEAD)'"  > /app/src/version.tsx  && \
     echo "export const verShort='$(git rev-parse --verify --short HEAD)'" >> /app/src/version.tsx && \
-    echo "export const currentDate='$(date '+%Y-%m-%d %H:%M:%S')'" >> /app/src/version.tsx
+    echo "export const currentDate='$(date '+%Y-%m-%d %H:%M')'" >> /app/src/version.tsx
 
 WORKDIR /app
 

@@ -1,4 +1,4 @@
-import { AgGridReact } from "ag-grid-react";
+import {AgGridReact} from "ag-grid-react";
 import {
   AllCommunityModule, ModuleRegistry,
   ColDef,
@@ -9,11 +9,15 @@ import {
   themeQuartz,
 } from "ag-grid-community";
 // @ts-ignore
-import React, { useState,useMemo } from "react";
-import {returnJSON} from "./suplements";
+import React, {useState, useMemo} from "react";
+import {Image_click, newGreed, returnJSON} from "./suplements";
+import {NestedDropdown} from "mui-nested-menu";
+import {menuItemsData} from "./menu";
+import {currentDate, verCount, verShort} from "./version";
 
 ModuleRegistry.registerModules([AllCommunityModule]);
 
+export const height = 30
 // https://karoldabrowski.com/blog/getting-parameters-from-url-in-a-react-application/
 const queryParams = new URLSearchParams(window.location.search);
 // const urlD = "https://query-gra.koyeb.app/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'"
@@ -23,6 +27,7 @@ const title = queryParams.get('title') ?? "Greed for json"
 document.getElementById("title").innerHTML=title
 console.log(title);
 console.log(urlJson);
+const version = `ver 0.1.${verCount} ${verShort} compile ${currentDate} start ${new Date().toISOString().substring(0,16)}`
 
 export var refreshGreed: (url) => void = () => {}
 
@@ -54,6 +59,7 @@ export const GridExample = () => {
 
   const [rowData, setRowData] = useState<Object[]>(null);
   const [colDefs, setColDefs] = useState<Object[]>(null);
+  const [showTry, setShowTrya] = useState<string>(null);
 
   const gridOptions: GridOptions = {
     defaultColDef: defaultColDef,
@@ -91,6 +97,33 @@ export const GridExample = () => {
   // Container: Defines the grid's theme & dimensions.
   return (
     <div style={{ width: "100%", height: "100%" }}>
+      <a className="Version right">{version}</a>
+      <p className={showTry}>Trying to fetch ...</p>
+      <nav>
+        <ul className={"topmenu"}>
+          <li>
+            <NestedDropdown
+                // children = {??}
+                menuItemsData={menuItemsData}
+                MenuProps={{elevation: 3}}
+                ButtonProps={{variant: 'outlined'}}
+                onClick={() => console.log('Clicked')}
+            />
+          </li>
+        </ul>
+        <Image_click
+            srs="img/help.png"
+            title={"Help"}
+            height={height}
+            onClick={() => window.open("html/help.html")}
+        />
+        <Image_click
+            srs="img/refresh.png"
+            title={"refresh"}
+            height={height}
+            onClick={() => newGreed("", "")}
+        />
+      </nav>
       <AgGridReact
         gridOptions = {gridOptions}
         rowData={rowData}
@@ -107,6 +140,7 @@ export const GridExample = () => {
   function refresh(url) {
     if (url === "")
       url = urlJson
+    setShowTrya("Try show")
     returnJSON(new URL(url))
         .then(json => {
               urlJson = url
@@ -114,6 +148,7 @@ export const GridExample = () => {
               const colDef = Object.keys(json[0])
                   .map(key => new Object({field: key}))
               setColDefs(colDef)
+              setShowTrya("Try hide")
             }
         )
   }

@@ -1,4 +1,4 @@
-import {height} from "./main";
+import {height} from "./greed";
 // @ts-ignore
 import React from "react";
 import {refreshGreed} from "./greed";

@@ -3,10 +3,18 @@
     font-size: 10px;
     text-align: right;
 }
+.Try {
+    position: absolute;
+    font-size: 15px;
+    text-align: right;
+    background-color: yellow;
+    right: 30px;
+    width:200px;
+}
 .right {
     position: absolute;
     right: 30px;
-    width:300px;
+    width:450px;
 }
 .Australia {
     background-color: yellow;
