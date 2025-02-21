@@ -7,11 +7,11 @@ import {menuItemsData} from "./menu";
 
 const version = `ver 0.1.${verCount} ${verShort} compile ${currentDate} start ${new Date().toISOString().substring(0,16)}`
 
-export async function suplements(uri:URL, jsonf:Function) {
-    const response = await fetch(uri);
-    const json = await response.json();
-    jsonf(json);
-}
+// export async function suplements(uri:URL, jsonf:Function) {
+//     const response = await fetch(uri);
+//     const json = await response.json();
+//     jsonf(json);
+// }
 
 // https://stackoverflow.com/questions/7346563/loading-local-json-file
 export async function returnJSON(uri:URL) {
@@ -37,7 +37,7 @@ export function Image_click(props: { srs: string, title: string, height: number,
 }
 
 export function BarMenu(props: { className: string,
-    onMenu: () => void, onHelp: () => Window, onRefresh: (a,b) => void }) {
+    onMenu: () => void, onHelp: () => Window, onRefresh: (url:string,title:string) => void }) {
     return <>
         <a className="Version right">{version}</a>
         <p className={props.className}>Trying to fetch ...</p>

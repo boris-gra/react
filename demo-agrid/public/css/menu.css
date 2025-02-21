@@ -47,7 +47,7 @@ nav a {
   border-right: 1px solid #CBCBCC;
   visibility: hidden;
   opacity: 0;
-  transform-origin: 0% 0%;
+  transform-origin: 0 0;
   transform: rotateX(-90deg);
   transition: .3s linear;
 }

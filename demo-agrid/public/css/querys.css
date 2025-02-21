@@ -58,7 +58,8 @@ display: inline-block;
 }
 .show{
  /* visibility: visible*/
- display: block-inline
+ /*display: block-inline*/
+ display: block
 }
 .hide{
  /* visibility: hidden*//*not delete place under element*/

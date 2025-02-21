@@ -27,7 +27,7 @@ console.log(urlJson);
 // Create new GridExample component
 export const App = () => {
   console.log("GridExample")
-  var prevKeyDown
+  let prevKeyDown: string
   // var gridApi
 
   const defaultColDef: ColDef = {
@@ -75,7 +75,7 @@ export const App = () => {
     onCellDoubleClicked: event => window.navigator.clipboard.writeText(event.data[event.colDef.field]),
     onCellKeyDown: event => {
       // @ts-ignore
-      var keyDown = event.event.key
+      let keyDown = event.event.key
       console.log(`onCellKeyPress=${keyDown}`)
       if (keyDown == "F2" ||
           (keyDown == "F1") && prevKeyDown == "Control")
@@ -104,7 +104,7 @@ export const App = () => {
     </div>
   );
 
-  function refresh(url) {
+  function refresh(url: string) {
     if (url === "")
       url = urlJson
     setShowTrya("Try show")
@@ -120,7 +120,7 @@ export const App = () => {
         )
   }
 
-  function newGreed(url: String, title: string) {
+  function newGreed(url: string, title: string) {
     const queryParams = new URLSearchParams(window.location.search);
     const history = queryParams.get('history') ?? queryParams.get('hist') ?? queryParams.get('h')
     if (history === 'y' || history === 'yes')
