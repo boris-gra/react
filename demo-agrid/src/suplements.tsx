@@ -1,7 +1,11 @@
 import {height} from "./greed";
 // @ts-ignore
 import React from "react";
-import {refreshGreed} from "./greed";
+import {NestedDropdown} from "mui-nested-menu";
+import {currentDate, verCount, verShort} from "./version";
+import {menuItemsData} from "./menu";
+
+const version = `ver 0.1.${verCount} ${verShort} compile ${currentDate} start ${new Date().toISOString().substring(0,16)}`
 
 export async function suplements(uri:URL, jsonf:Function) {
     const response = await fetch(uri);
@@ -9,6 +13,7 @@ export async function suplements(uri:URL, jsonf:Function) {
     jsonf(json);
 }
 
+// https://stackoverflow.com/questions/7346563/loading-local-json-file
 export async function returnJSON(uri:URL) {
     const response = await fetch(uri);
     return await response.json();
@@ -31,27 +36,35 @@ export function Image_click(props: { srs: string, title: string, height: number,
         onClick={props.onClick}/>;
 }
 
-export function newGreed(url: String, title: string) {
-    const queryParams = new URLSearchParams(window.location.search);
-    const history = queryParams.get('history') ?? queryParams.get('hist') ?? queryParams.get('h')
-    if (history === 'y' || history === 'yes')
-        window.open(`${window.location.origin}?url=${url}&title=${title}&h=y`, "_self");
-    else {
-        if (title != "")
-            document.getElementById("title").innerHTML = title
-        refreshGreed(url)
-    }
+export function BarMenu(props: { className: string,
+    onMenu: () => void, onHelp: () => Window, onRefresh: (a,b) => void }) {
+    return <>
+        <a className="Version right">{version}</a>
+        <p className={props.className}>Trying to fetch ...</p>
+        <nav>
+            <ul className={"topmenu"}>
+                <li>
+                    <NestedDropdown
+                        menuItemsData={menuItemsData(props.onRefresh)}
+                        MenuProps={{elevation: 3}}
+                        ButtonProps={{variant: "outlined"}}
+                        onClick={props.onMenu}
+                    />
+                </li>
+            </ul>
+            <Image_click
+                srs="img/help.png"
+                title={"Help"}
+                height={height}
+                onClick={props.onHelp}
+            />
+            <Image_click
+                srs="img/refresh.png"
+                title={"refresh"}
+                height={height}
+                onClick={() => props.onRefresh("", "")}
+            />
+        </nav>
+    </>;
 }
-
-// suplements(new URL ("https://query-gra.koyeb.app/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'") ,
-//     json => console.log(json) )
-
-// returnJSON(new URL ("https://query-gra.koyeb.app/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'"))
-//     .then(json => console.log(json) )
-
-
-// https://stackoverflow.com/questions/7346563/loading-local-json-file
-// fetch("https://query-gra.koyeb.app/bd/neon/jsonPG/v_persons/%20and%20status%20%3C%3E%20'client'")
-//     .then(response => response.json())
-//     .then(json => console.log(json))
 

@@ -4,35 +4,28 @@ import {
   ColDef,
   GridOptions,
   RowSelectionOptions,
-  themeAlpine,
+  // themeAlpine,
   themeBalham,
-  themeQuartz,
+  // themeQuartz,
 } from "ag-grid-community";
 // @ts-ignore
 import React, {useState, useMemo} from "react";
-import {Image_click, newGreed, returnJSON} from "./suplements";
-import {NestedDropdown} from "mui-nested-menu";
-import {menuItemsData} from "./menu";
-import {currentDate, verCount, verShort} from "./version";
+import {returnJSON, BarMenu} from "./suplements";
 
 ModuleRegistry.registerModules([AllCommunityModule]);
 
 export const height = 30
 // https://karoldabrowski.com/blog/getting-parameters-from-url-in-a-react-application/
 const queryParams = new URLSearchParams(window.location.search);
-// const urlD = "https://query-gra.koyeb.app/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'"
 const urlD = "https://www.ag-grid.com/example-assets/olympic-winners.json"
 let urlJson = queryParams.get('url') ?? urlD
 const title = queryParams.get('title') ?? "Greed for json"
 document.getElementById("title").innerHTML=title
 console.log(title);
 console.log(urlJson);
-const version = `ver 0.1.${verCount} ${verShort} compile ${currentDate} start ${new Date().toISOString().substring(0,16)}`
-
-export var refreshGreed: (url) => void = () => {}
 
 // Create new GridExample component
-export const GridExample = () => {
+export const App = () => {
   console.log("GridExample")
   var prevKeyDown
   // var gridApi
@@ -92,47 +85,21 @@ export const GridExample = () => {
       prevKeyDown = keyDown
     },
   };
-  refreshGreed = refresh
 
   // Container: Defines the grid's theme & dimensions.
   return (
-    <div style={{ width: "100%", height: "100%" }}>
-      <a className="Version right">{version}</a>
-      <p className={showTry}>Trying to fetch ...</p>
-      <nav>
-        <ul className={"topmenu"}>
-          <li>
-            <NestedDropdown
-                // children = {??}
-                menuItemsData={menuItemsData}
-                MenuProps={{elevation: 3}}
-                ButtonProps={{variant: 'outlined'}}
-                onClick={() => console.log('Clicked')}
-            />
-          </li>
-        </ul>
-        <Image_click
-            srs="img/help.png"
-            title={"Help"}
-            height={height}
-            onClick={() => window.open("html/help.html")}
-        />
-        <Image_click
-            srs="img/refresh.png"
-            title={"refresh"}
-            height={height}
-            onClick={() => newGreed("", "")}
-        />
-      </nav>
+    <div style={{width: "100%", height: "96%"}}>
+      <BarMenu className={showTry} onMenu={() => console.log('Clicked')}
+               onHelp={() => window.open("html/help.html")} onRefresh={newGreed}/>
       <AgGridReact
-        gridOptions = {gridOptions}
-        rowData={rowData}
-        columnDefs={colDefs}
-        pagination ={true} // divide by page
-        paginationAutoPageSize ={true}
-        theme={themeBalham}
-        headerHeight ={25}
-        rowHeight ={25}
+          gridOptions={gridOptions}
+          rowData={rowData}
+          columnDefs={colDefs}
+          pagination={true} // divide by page
+          paginationAutoPageSize={true}
+          theme={themeBalham}
+          headerHeight={25}
+          rowHeight={25}
       />
     </div>
   );
@@ -151,6 +118,18 @@ export const GridExample = () => {
               setShowTrya("Try hide")
             }
         )
+  }
+
+  function newGreed(url: String, title: string) {
+    const queryParams = new URLSearchParams(window.location.search);
+    const history = queryParams.get('history') ?? queryParams.get('hist') ?? queryParams.get('h')
+    if (history === 'y' || history === 'yes')
+      window.open(`${window.location.origin}?url=${url}&title=${title}&h=y`, "_self");
+    else {
+      if (title != "")
+        document.getElementById("title").innerHTML = title
+      refresh(url)
+    }
   }
 
 };
