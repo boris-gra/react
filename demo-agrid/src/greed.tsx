@@ -13,7 +13,8 @@ import React, {useState, useMemo} from "react";
 import {returnJSON, BarMenu} from "./suplements";
 
 ModuleRegistry.registerModules([AllCommunityModule]);
-
+if (process.env.NODE_ENV === 'production')
+  console.log = () => {}  // block all console.log
 export const height = 30
 // https://karoldabrowski.com/blog/getting-parameters-from-url-in-a-react-application/
 const queryParams = new URLSearchParams(window.location.search);
@@ -24,11 +25,14 @@ document.getElementById("title").innerHTML=title
 console.log(title);
 console.log(urlJson);
 
-// Create new GridExample component
+// Create root component
 export const App = () => {
   console.log("GridExample")
   let prevKeyDown: string
-  // var gridApi
+  // let gridApi
+  const [rowData, setRowData] = useState<Object[]>(null);
+  const [colDefs, setColDefs] = useState<Object[]>(null);
+  const [showTry, setShowTrya] = useState<string>(null);
 
   const defaultColDef: ColDef = {
     flex: 1,
@@ -50,23 +54,31 @@ export const App = () => {
         };
       }, []);
 
-  const [rowData, setRowData] = useState<Object[]>(null);
-  const [colDefs, setColDefs] = useState<Object[]>(null);
-  const [showTry, setShowTrya] = useState<string>(null);
-
   const gridOptions: GridOptions = {
     defaultColDef: defaultColDef,
     rowSelection:rowSelection,
+    headerHeight:25,
+    rowHeight:25,
+    pagination:true, // divide by page
+    paginationAutoPageSize:true,
+    theme:themeBalham,
     rowClassRules: {
       // row style function
-      "Australia":params => params.data.country == "Australia" ,
-      "Russia":params => params.data.country == "Russia" ,
       "sick-days-warning": params => {
         const numSickDays = params.data.sickDays;
         return numSickDays > 4 && numSickDays <= 6;
       },
       // row style expression
+      "Australia": "data.country == 'Australia'",
+      "Russia": "data.country == 'Russia'",
       "Canada": "data.country == 'Canada'",
+      "cl1": "data.status == 'admin'",
+      "cl2": "data.status == 'foodmaker'",
+      "cl3": "data.status == 'feedmaker'",
+    },
+    getRowClass : params => {
+      if (params.rowIndex % 2 === 0)
+        return 'liteGray';
     },
     onGridReady: _ => {
       // gridApi = params.api
@@ -86,7 +98,6 @@ export const App = () => {
     },
   };
 
-  // Container: Defines the grid's theme & dimensions.
   return (
     <div style={{width: "100%", height: "96%"}}>
       <BarMenu className={showTry} onMenu={() => console.log('Clicked')}
@@ -95,11 +106,6 @@ export const App = () => {
           gridOptions={gridOptions}
           rowData={rowData}
           columnDefs={colDefs}
-          pagination={true} // divide by page
-          paginationAutoPageSize={true}
-          theme={themeBalham}
-          headerHeight={25}
-          rowHeight={25}
       />
     </div>
   );
