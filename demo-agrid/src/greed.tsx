@@ -24,12 +24,11 @@ const title = queryParams.get('title') ?? "Greed for json"
 document.getElementById("title").innerHTML=title
 console.log(title);
 console.log(urlJson);
-
+let gridApi
 // Create root component
 export const App = () => {
   console.log("GridExample")
   let prevKeyDown: string
-  // let gridApi
   const [rowData, setRowData] = useState<Object[]>(null);
   const [colDefs, setColDefs] = useState<Object[]>(null);
   const [showTry, setShowTrya] = useState<string>(null);
@@ -80,8 +79,8 @@ export const App = () => {
       if (params.rowIndex % 2 === 0)
         return 'liteGray';
     },
-    onGridReady: _ => {
-      // gridApi = params.api
+    onGridReady: params => {
+      gridApi = params.api
       refresh(urlJson);
       } ,
     onCellDoubleClicked: event => window.navigator.clipboard.writeText(event.data[event.colDef.field]),
@@ -110,7 +109,7 @@ export const App = () => {
     </div>
   );
 
-  function refresh(url: string) {
+  function refresh(url: string, title: string = "") {
     if (url === "")
       url = urlJson
     setShowTrya("Try show")
@@ -122,6 +121,9 @@ export const App = () => {
                   .map(key => new Object({field: key}))
               setColDefs(colDef)
               setShowTrya("Try hide")
+              if (title != "") {
+                gridApi.paginationGoToFirstPage()
+              }
             }
         )
   }
@@ -134,7 +136,7 @@ export const App = () => {
     else {
       if (title != "")
         document.getElementById("title").innerHTML = title
-      refresh(url)
+      refresh(url,title)
     }
   }
 
