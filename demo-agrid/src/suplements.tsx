@@ -14,9 +14,15 @@ const version = `ver 0.1.${verCount} ${verShort} compile ${currentDate} start ${
 // }
 
 // https://stackoverflow.com/questions/7346563/loading-local-json-file
-export async function returnJSON(uri:URL) {
-    const response = await fetch(uri);
-    return await response.json();
+export async function returnJSON(uri: URL) {
+    try {
+        const response = await fetch(uri);
+        return await response.json();
+    } catch (error) {
+        console.error('Error: ', error);
+        alert('Error:' + error + '\nURL:' + decodeURI(uri.toString()))
+        return [{}]
+    }
 }
 
 
