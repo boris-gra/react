@@ -31,7 +31,7 @@ export const App = () => {
   let prevKeyDown: string
   const [rowData, setRowData] = useState<Object[]>(null);
   const [colDefs, setColDefs] = useState<Object[]>(null);
-  const [showTry, setShowTrya] = useState<string>(null);
+  const [showTry, setShowTry] = useState<string>(null);
 
   const defaultColDef: ColDef = {
     // flex: 1, // no horizontal scrolling
@@ -112,30 +112,30 @@ export const App = () => {
   function refresh(url: string, title: string = "") {
     if (url === "")
       url = urlJson
-    setShowTrya("Try show")
+    setShowTry("Try show")
     returnJSON(new URL(url))
         .then(json => {
               urlJson = url
               setRowData(json)
               const jsonObject = json[0]
-          const colDef = Object.keys(jsonObject)
-              .map(key => {
-                if (typeof (jsonObject[key]) === "number")
-                  return new Object({
-                    field: key,
-                    type: 'numericColumn',
-                    width: 70,
-                    headerClass: 'ag-right-aligned-header',
-                    cellClass: 'ag-right-aligned-cell',
-                    filter: 'agNumberColumnFilter'
+              const colDef = Object.keys(jsonObject)
+                  .map(key => {
+                    if (typeof (jsonObject[key]) === "number")
+                      return {
+                        field: key,
+                        type: 'numericColumn',
+                        width: 70,
+                        headerClass: 'ag-right-aligned-header',
+                        cellClass: 'ag-right-aligned-cell',
+                        filter: 'agNumberColumnFilter'
+                      }
+                    else if (typeof (jsonObject[key]) === "string" && key.toUpperCase().indexOf("DATE") >= 0)
+                      return {field: key, width: 100, filter: 'agDateColumnFilter'}
+                    else return {field: key, width: 160}
                   })
-                else if (typeof (jsonObject[key]) === "string" && key.toUpperCase().indexOf("DATE") >= 0)
-                  return new Object({field: key, width: 100, filter: 'agDateColumnFilter'})
-                else return new Object({field: key, width: 160})
-              })
-          console.log(colDef)
+              console.log(colDef)
               setColDefs(colDef)
-              setShowTrya("Try hide")
+              setShowTry("Try hide")
               if (title != "") {
                 gridApi.paginationGoToFirstPage()
               }
