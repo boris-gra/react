@@ -29,8 +29,8 @@ let gridApi
 export const App = () => {
   console.log("GridExample")
   let prevKeyDown: string
-  const [rowData, setRowData] = useState<Object[]>(null);
-  const [colDefs, setColDefs] = useState<Object[]>(null);
+  const [rowData, setRowData] = useState<{}[]>(null);
+  const [colDefs, setColDefs] = useState<{}[]>(null);
   const [showTry, setShowTry] = useState<string>(null);
 
   const defaultColDef: ColDef = {
@@ -91,6 +91,25 @@ export const App = () => {
       if (keyDown == "F2" ||
           (keyDown == "F1") && prevKeyDown == "Control")
         window.open("html/help.html")
+      if ((keyDown == "c") && prevKeyDown == "Control") {
+        const fields = Object.keys(gridApi.getSelectedRows()[0])
+        window.navigator.clipboard.writeText(
+            fields.join(',') + '\n' +
+            gridApi.getSelectedRows().map(row => {
+              return fields.map(key => row[key]).join(',')
+            }).join('\n')
+        )
+      }
+      if ((keyDown == "c") && prevKeyDown == "Alt") {
+        window.navigator.clipboard.writeText(
+            JSON.stringify(gridApi.getSelectedRows())
+                .replace('}]','\n}]')
+                .replace(/{/gi,'{\n  ')
+                .replace(/},{/gi,'\n},{')
+                .replace(/,/gi,',\n  ')
+                .replace(/},\n {2}{/gi,'},\n{')
+        )
+      }
       if (keyDown == "F9")
         refresh(urlJson);
       prevKeyDown = keyDown
