@@ -34,7 +34,7 @@ export const App = () => {
   const [showTry, setShowTrya] = useState<string>(null);
 
   const defaultColDef: ColDef = {
-    flex: 1,
+    // flex: 1, // no horizontal scrolling
     minWidth: 50,
     // filter: "agMultiColumnFilter", // ag-grid-enterprise
     filter: "agTextColumnFilter",
@@ -117,8 +117,23 @@ export const App = () => {
         .then(json => {
               urlJson = url
               setRowData(json)
-              const colDef = Object.keys(json[0])
-                  .map(key => new Object({field: key}))
+              const jsonObject = json[0]
+          const colDef = Object.keys(jsonObject)
+              .map(key => {
+                if (typeof (jsonObject[key]) === "number")
+                  return new Object({
+                    field: key,
+                    type: 'numericColumn',
+                    width: 70,
+                    headerClass: 'ag-right-aligned-header',
+                    cellClass: 'ag-right-aligned-cell',
+                    filter: 'agNumberColumnFilter'
+                  })
+                else if (typeof (jsonObject[key]) === "string" && key.toUpperCase().indexOf("DATE") >= 0)
+                  return new Object({field: key, width: 100, filter: 'agDateColumnFilter'})
+                else return new Object({field: key, width: 160})
+              })
+          console.log(colDef)
               setColDefs(colDef)
               setShowTrya("Try hide")
               if (title != "") {
