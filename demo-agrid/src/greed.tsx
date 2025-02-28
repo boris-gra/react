@@ -10,7 +10,7 @@ import {
 } from "ag-grid-community";
 // @ts-ignore
 import React, {useState, useMemo} from "react";
-import {returnJSON, BarMenu} from "./suplements";
+import {returnJSON, BarMenu,dateComparator, filterParams} from "./suplements";
 
 ModuleRegistry.registerModules([AllCommunityModule]);
 if (process.env.NODE_ENV === 'production')
@@ -149,7 +149,13 @@ export const App = () => {
                         filter: 'agNumberColumnFilter'
                       }
                     else if (typeof (jsonObject[key]) === "string" && key.toUpperCase().indexOf("DATE") >= 0)
-                      return {field: key, width: 100, filter: 'agDateColumnFilter'}
+                      return {
+                        field: key,
+                        width: 100,
+                        filter: 'agDateColumnFilter',
+                        filterParams: {comparator: filterParams},
+                        comparator: dateComparator,
+                      }
                     else return {field: key, width: 160}
                   })
               console.log(colDef)
@@ -170,7 +176,9 @@ export const App = () => {
     else {
       if (title != "")
         document.getElementById("title").innerHTML = title
-      refresh(url,title)
+      gridApi.setFilterModel(null)
+      gridApi.applyColumnState({defaultState: {sort: null},}) // reset sort for a similar column
+      refresh(url, title)
     }
   }
 

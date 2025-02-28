@@ -1,6 +1,7 @@
 import {height} from "./greed";
 // @ts-ignore
 import React from "react";
+import {parse, compareAsc} from 'date-fns' // , format
 import {NestedDropdown} from "mui-nested-menu";
 import {currentDate, verCount, verShort} from "./version";
 import {menuItemsData} from "./menu";
@@ -73,4 +74,33 @@ export function BarMenu(props: { className: string,
         </nav>
     </>;
 }
+
+export function filterParams(filterLocalDateAtMidnight: Date, cellValue: string) {
+    const cellDate  = strToDate(cellValue)
+    const dateOnly = new Date(cellDate.getFullYear(),cellDate.getMonth(),cellDate.getDate())
+    return compareAsc(dateOnly, filterLocalDateAtMidnight)
+}
+
+function strToDate(cellValue: string) {
+    if (cellValue === '' || cellValue === undefined) return new Date()
+    let dateFormat
+    if (cellValue.indexOf(".") == 2 && cellValue.length == 10)
+        dateFormat = "dd.MM.yyyy"
+    else if (cellValue.indexOf("/") == 2 && cellValue.length == 10)
+        dateFormat = "dd/MM/yyyy"
+    else if (cellValue.indexOf("-") == 2 && cellValue.length == 10)
+        dateFormat = "dd-MM-yyyy"
+    else if (cellValue.indexOf("/") == 4 && cellValue.length > 18)
+        dateFormat = "yyyy/MM/dd'T'HH:mm:ss"
+    else if (cellValue.indexOf(".") == 4 && cellValue.length > 18)
+        dateFormat = "yyyy.MM.dd'T'HH:mm:ss"
+    else dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
+    if (cellValue.length > 19) cellValue = cellValue.substring(0,10) // delete all after second
+    return parse(cellValue, dateFormat,new Date()) // https://date-fns.org/v1.28.5/docs/parse
+}
+
+export function dateComparator(date1: string, date2: string) {
+    return compareAsc(strToDate(date1), strToDate(date2))
+}
+
 
