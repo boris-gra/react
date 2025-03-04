@@ -36,8 +36,18 @@ export function menuItemsData(newGreed: (url:string, title:string) => void): Men
                         sx: defColor
                     },
                     {
+                        label: 'Today (dsv)',
+                        callback: (_, item) => newGreed("https://dsv-hyx2izic7a-uc.a.run.app/bd/daas_nma/jsonPG/v_history/ and  date(write_date)=current_date  order by id desc", item.label),
+                        sx: defColor
+                    },
+                    {
                         label: 'Month',
                         callback: (_, item) => newGreed("https://query-gra.koyeb.app/bd/daas_nma/jsonPG/v_history/ and  date(write_date)>=cast(TO_CHAR(NOW(), 'yyyy-mm-01')as date) order by id desc", item.label),
+                        sx: defColor
+                    },
+                    {
+                        label: 'Month (dsv)',
+                        callback: (_, item) => newGreed("https://dsv-hyx2izic7a-uc.a.run.app/bd/daas_nma/jsonPG/v_history/ and  date(write_date)>=cast(TO_CHAR(NOW(), 'yyyy-mm-01')as date) order by id desc", item.label),
                         sx: defColor
                     },
                     {
