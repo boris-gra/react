@@ -1,4 +1,10 @@
 
+.bar {background: #66cc66;height: 40px}
+
+.buttons {
+    /*display: flex;*/
+}
+
 .Version {
     font-size: 10px;
     text-align: right;

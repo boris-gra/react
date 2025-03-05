@@ -13,7 +13,7 @@ console.log(process.env.NODE_ENV)
 const root = createRoot(document.getElementById("root")!);
 root.render(
     <StrictMode>
-            <App />
+        <App/>
     </StrictMode>
 )
 
