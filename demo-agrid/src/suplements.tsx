@@ -1,14 +1,12 @@
-import {height} from "./greed";
+import {parse, compareAsc} from 'date-fns' // , format
 // @ts-ignore
 import React from "react";
-import {parse, compareAsc} from 'date-fns' // , format
-import {NestedDropdownImg} from "./NestedDropdownImg";
-// import {NestedDropdown} from "mui-nested-menu";
+import {NestedDropdownImg} from "./NestedDropdownImg"; // mui-nested-menu
 import {currentDate, verCount, verShort} from "./version";
 import {menuItemsData} from "./menu";
-// import IconButton from '@mui/material/IconButton';
 
 const version = `ver 0.1.${verCount} ${verShort} compile ${currentDate} start ${new Date().toISOString().substring(0, 16)}`
+export const height = 40
 
 // export async function suplements(uri:URL, jsonf:Function) {
 //     const response = await fetch(uri);
@@ -65,20 +63,18 @@ export function BarMenu(props: {
                 ButtonProps={{variant: "outlined"}}
                 onClick={props.onMenu}
             />
-            <a className="buttons">
-                <Image_click
-                    srs="img/help.png"
-                    title={"Help"}
-                    height={height}
-                    onClick={props.onHelp}
-                />
-                <Image_click
-                    srs="img/refresh.png"
-                    title={"refresh"}
-                    height={height}
-                    onClick={() => props.onRefresh("", "")}
-                />
-            </a>
+            <Image_click
+                srs="img/help.png"
+                title={"Help"}
+                height={height}
+                onClick={props.onHelp}
+            />
+            <Image_click
+                srs="img/refresh.png"
+                title={"refresh"}
+                height={height}
+                onClick={() => props.onRefresh("", "")}
+            />
         </div>
     </>;
 }

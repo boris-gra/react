@@ -15,7 +15,6 @@ import {returnJSON, BarMenu,dateComparator, filterParams} from "./suplements";
 ModuleRegistry.registerModules([AllCommunityModule]);
 if (process.env.NODE_ENV === 'production')
   console.log = () => {}  // block all console.log
-export const height = 30
 // https://karoldabrowski.com/blog/getting-parameters-from-url-in-a-react-application/
 const queryParams = new URLSearchParams(window.location.search);
 const urlD = "https://www.ag-grid.com/example-assets/olympic-winners.json"

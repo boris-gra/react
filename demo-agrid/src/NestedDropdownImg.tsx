@@ -4,6 +4,7 @@ import { forwardRef, useState } from 'react';
 import {MenuItemData ,nestedMenuItemsFromObject} from 'mui-nested-menu';
 // @ts-ignore
 import React from "react";
+import {Image_click, height} from "./suplements";
 
 interface NestedDropdownProps {
     children?: React.ReactNode;
@@ -34,26 +35,12 @@ export const NestedDropdownImg = forwardRef<HTMLDivElement | null, NestedDropdow
         menuItemsData: data?.items ?? [],
     });
 
-    function Image_click(props: {
-        srs: string,
-        title: string,
-        height: number,
-        onClick: (e: React.MouseEvent<HTMLButtonElement>) => void
-    }) {
-        return <img
-            alt={props.title}
-            src={props.srs}
-            title={props.title}
-            height={props.height}
-            onClick={props.onClick}/>;
-    }
-
     return (
         <a ref={ref} {...rest}>
             <Image_click
                 srs="img/menu.png"
                 title={"menu"}
-                height={40}
+                height={height}
                 onClick={handleClick}
             />
             <Menu anchorEl={anchorEl} open={open} onClose={handleClose} {...MenuProps}>
