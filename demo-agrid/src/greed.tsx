@@ -30,7 +30,7 @@ export const App = () => {
   let prevKeyDown: string
   const [rowData, setRowData] = useState<{}[]>(null);
   const [colDefs, setColDefs] = useState<{}[]>(null);
-  const [showTry, setShowTry] = useState<string>(null);
+  const [showRemark, setShowRemark] = useState<string>("");
 
   const defaultColDef: ColDef = {
     // flex: 1, // no horizontal scrolling
@@ -91,6 +91,7 @@ export const App = () => {
           (keyDown == "F1") && prevKeyDown == "Control")
         window.open("html/help.html")
       if ((keyDown == "c") && prevKeyDown == "Control") {
+        setShowRemark("Trying to COPY text ...")
         const fields = Object.keys(gridApi.getSelectedRows()[0])
         window.navigator.clipboard.writeText(
             fields.join(',') + '\n' +
@@ -98,8 +99,10 @@ export const App = () => {
               return fields.map(key => row[key]).join(',')
             }).join('\n')
         )
+        setTimeout(() => setShowRemark(""), 1000) // https://builtin.com/software-engineering-perspectives/javascript-sleep
       }
       if ((keyDown == "c") && prevKeyDown == "Alt") {
+        setShowRemark("Trying to COPY json ...")
         window.navigator.clipboard.writeText(
             JSON.stringify(gridApi.getSelectedRows())
                 .replace('}]','\n}]')
@@ -108,6 +111,7 @@ export const App = () => {
                 .replace(/,/gi,',\n  ')
                 .replace(/},\n {2}{/gi,'},\n{')
         )
+        setTimeout(() => setShowRemark(""), 1000)
       }
       if (keyDown == "F9")
         refresh(urlJson);
@@ -117,7 +121,7 @@ export const App = () => {
 
   return (
     <div style={{width: "100%", height: "96%"}}>
-      <BarMenu className={showTry} onMenu={() => console.log('Clicked')}
+      <BarMenu remark={showRemark} onMenu={() => console.log('Clicked')}
                onHelp={() => window.open("html/help.html")} onRefresh={newGreed}/>
       <AgGridReact
           gridOptions={gridOptions}
@@ -130,7 +134,7 @@ export const App = () => {
   function refresh(url: string, title: string = "") {
     if (url === "")
       url = urlJson
-    setShowTry("Try show")
+    setShowRemark("Trying to fetch ...")
     returnJSON(new URL(url))
         .then(json => {
               urlJson = url
@@ -159,7 +163,7 @@ export const App = () => {
                   })
               console.log(colDef)
               setColDefs(colDef)
-              setShowTry("Try hide")
+              setShowRemark("")
               if (title != "") {
                 gridApi.paginationGoToFirstPage()
               }

@@ -50,12 +50,12 @@ export function Image_click(props: {
 }
 
 export function BarMenu(props: {
-    className: string,
-    onMenu: () => void, onHelp: () => Window, onRefresh: (url: string, title: string) => void
+    remark: string, onMenu: () => void,
+    onHelp: () => Window, onRefresh: (url: string, title: string) => void
 }) {
     return <>
         <a className="Version right">{version}</a>
-        <p className={props.className}>Trying to fetch ...</p>
+        <p className="Try">{props.remark}</p>
         <div className="bar" >
             <NestedDropdownImg
                 menuItemsData={menuItemsData(props.onRefresh)}
