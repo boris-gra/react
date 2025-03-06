@@ -6,7 +6,7 @@ import {currentDate, verCount, verShort} from "./version";
 import {menuItemsData} from "./menu";
 
 const version = `ver 0.1.${verCount} ${verShort} compile ${currentDate} start ${new Date().toISOString().substring(0, 16)}`
-export const height = 40
+export const height = 25
 
 // export async function suplements(uri:URL, jsonf:Function) {
 //     const response = await fetch(uri);
@@ -56,7 +56,7 @@ export function BarMenu(props: {
     return <>
         <a className="Version right">{version}</a>
         <p className={props.className}>Trying to fetch ...</p>
-        <div className="bar">
+        <div className="bar" >
             <NestedDropdownImg
                 menuItemsData={menuItemsData(props.onRefresh)}
                 MenuProps={{elevation: 3}}
