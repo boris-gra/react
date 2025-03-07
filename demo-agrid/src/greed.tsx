@@ -120,7 +120,7 @@ export const App = () => {
   };
 
   return (
-    <div style={{width: "100%", height: "96%"}}>
+    <div style={{width: "100%", height: "95%"}}>
       <BarMenu remark={showRemark} onMenu={() => console.log('Clicked')}
                onHelp={() => window.open("html/help.html")} onRefresh={newGreed}/>
       <AgGridReact
