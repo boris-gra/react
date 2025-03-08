@@ -17,6 +17,13 @@
     right: 30px;
     width:200px;
 }
+#caption {
+    position: absolute;
+    font-size: 15px;
+    text-align: center;
+    right: 230px;
+    width:700px;
+}
 .right {
     position: absolute;
     right: 30px;

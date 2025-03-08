@@ -50,11 +50,12 @@ export function Image_click(props: {
 }
 
 export function BarMenu(props: {
-    remark: string, onMenu: () => void,
+    caption: string, remark: string, onMenu: () => void,
     onHelp: () => Window, onRefresh: (url: string, title: string) => void
 }) {
     return <>
         <a className="Version right">{version}</a>
+        <p id="caption">{props.caption}</p>
         <p className="Try">{props.remark}</p>
         <div className="bar" >
             <NestedDropdownImg

@@ -20,17 +20,16 @@ const queryParams = new URLSearchParams(window.location.search);
 const urlD = "https://www.ag-grid.com/example-assets/olympic-winners.json"
 let urlJson = queryParams.get('url') ?? urlD
 const title = queryParams.get('title') ?? "Greed for json"
-document.getElementById("title").innerHTML=title
 console.log(title);
 console.log(urlJson);
 let gridApi
 // Create root component
 export const App = () => {
-  console.log("GridExample")
   let prevKeyDown: string
   const [rowData, setRowData] = useState<{}[]>(null);
   const [colDefs, setColDefs] = useState<{}[]>(null);
   const [showRemark, setShowRemark] = useState<string>("");
+  const [showCaption, setShowCaption] = useState<string>("");
 
   const defaultColDef: ColDef = {
     // flex: 1, // no horizontal scrolling
@@ -80,7 +79,7 @@ export const App = () => {
     },
     onGridReady: params => {
       gridApi = params.api
-      refresh(urlJson);
+      refresh(urlJson, title);
       } ,
     onCellDoubleClicked: event => window.navigator.clipboard.writeText(event.data[event.colDef.field]),
     onCellKeyDown: event => {
@@ -120,8 +119,8 @@ export const App = () => {
   };
 
   return (
-    <div style={{width: "100%", height: "95%"}}>
-      <BarMenu remark={showRemark} onMenu={() => console.log('Clicked')}
+    <div style={{width: "100%", height: "96%"}}>
+      <BarMenu caption={showCaption} remark={showRemark} onMenu={() => console.log('Clicked')}
                onHelp={() => window.open("html/help.html")} onRefresh={newGreed}/>
       <AgGridReact
           gridOptions={gridOptions}
@@ -165,7 +164,8 @@ export const App = () => {
               setColDefs(colDef)
               setShowRemark("")
               if (title != "") {
-                gridApi.paginationGoToFirstPage()
+                setShowCaption(title)
+                document.getElementById("title").innerHTML = title
               }
             }
         )
@@ -177,8 +177,7 @@ export const App = () => {
     if (history === 'y' || history === 'yes')
       window.open(`${window.location.origin}?url=${url}&title=${title}&h=y`, "_self");
     else {
-      if (title != "")
-        document.getElementById("title").innerHTML = title
+      gridApi.paginationGoToFirstPage()
       gridApi.setFilterModel(null)
       gridApi.applyColumnState({defaultState: {sort: null},}) // reset sort for a similar column
       refresh(url, title)
