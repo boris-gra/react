@@ -7,21 +7,16 @@ import {NestedDropdownImg} from "./NestedDropdownImg"; // mui-nested-menu
 import {currentDate, verCount, verShort} from "./version";
 import {MenuItemData} from "mui-nested-menu";
 
-// import {menuItemsData} from "https://storage.googleapis.com/public-gra/menus/menu.tsx";
-// has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
-// const cors = require('cors');
-// const express = require('express');
-// const app = express();
-// app.use(cors());
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import/with
 // https://stackoverflow.com/questions/34607252/es6-import-module-from-url
 // https://medium.com/@vincent.bocquet/dynamic-import-in-javascript-a-simple-guide-a808cff86458
 
 const queryParams = new URLSearchParams(window.location.search);
 const menuUrl = queryParams.get('menuUrl') ?? queryParams.get('menu')
-    // ?? "https://storage.googleapis.com/public-gra/menus/menu-gra.tsx"
-    //--- not work ?? "https://drive.google.com/uc?export=download&id=14mhEWz1cwlPzIno1zRTO3JbCKVwF7Q0t"
+    // ?? "https://comps-hyx2izic7a-uc.a.run.app/static/menus/menu-load.js"
+    // ?? "http://127.0.0.1:8080/static/menus/menu-load.js"
     ?? `${window.location.origin}/menu-load.js`
+console.log('menuUrl='+menuUrl)
 let menuItems = (string):MenuItemData => {return null};
 import(menuUrl) // dynamic import
     .then((module) => {

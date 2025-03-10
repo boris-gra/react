@@ -23,7 +23,7 @@ export function menuItemsData(newGreed)  {
                 // leftIcon: <Help />,
                 // rightIcon: <Image_help/>,
                 callback: () => window.open("html/help.html"),
-                sx: {color: 'braun',bgcolor: '#c6ecc6'},
+                sx: {color: 'braun',bgcolor: 'yellow'},
             },
             {
                 label: 'Olympic winners',
@@ -37,6 +37,11 @@ export function menuItemsData(newGreed)  {
             },
             {
                 label: 'Clients 2',
+                callback: (_, item) => newGreed(`${baseUrl}/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'`, item.label),
+                sx: defColor
+            },
+            {
+                label: 'Clients 3',
                 callback: (_, item) => newGreed(`${baseUrl}/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'`, item.label),
                 sx: defColor
             },
