@@ -6,9 +6,7 @@
       <script value="build" />
     </scripts>
     <node-interpreter value="project" />
-    <envs>
-      <env name="TEST3" value="22222222222" />
-    </envs>
+    <envs />
     <method v="2" />
   </configuration>
 </component>

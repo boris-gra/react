@@ -14,6 +14,7 @@ export function menuItemsData(newGreed)  {
     const defColor = {color: '#0033cc',bgcolor: '#c6ecc6'}
     const baseUrl = 'https://dsv-hyx2izic7a-uc.a.run.app'
     const baseUrlKoyeb = 'https://query-gra.koyeb.app'
+    const baseUrlQuery = 'https://query-gra-hyx2izic7a-uc.a.run.app'
     return  {
         label: 'menu',
         items: [
@@ -50,8 +51,8 @@ export function menuItemsData(newGreed)  {
                         sx: defColor
                     },
                     {
-                        label: 'Today (koyeb)',
-                        callback: (_, item) => newGreed(`${baseUrlKoyeb}/bd/daas_nma/jsonPG/v_history/ and  date(write_date)=current_date  order by id desc`, item.label),
+                        label: 'Today (query)',
+                        callback: (_, item) => newGreed(`${baseUrlQuery}/bd/daas_nma/jsonPG/v_history/ and  date(write_date)=current_date  order by id desc`, item.label),
                         sx: defColor
                     },
                     {
