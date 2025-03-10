@@ -23,7 +23,7 @@ export function menuItemsData(newGreed)  {
                 // leftIcon: <Help />,
                 // rightIcon: <Image_help/>,
                 callback: () => window.open("html/help.html"),
-                sx: {color: 'green',bgcolor: '#c6ecc6'},
+                sx: {color: 'braun',bgcolor: '#c6ecc6'},
             },
             {
                 label: 'Olympic winners',

@@ -21,7 +21,7 @@ const queryParams = new URLSearchParams(window.location.search);
 const menuUrl = queryParams.get('menuUrl') ?? queryParams.get('menu')
     // ?? "https://storage.googleapis.com/public-gra/menus/menu-gra.tsx"
     //--- not work ?? "https://drive.google.com/uc?export=download&id=14mhEWz1cwlPzIno1zRTO3JbCKVwF7Q0t"
-    ?? `${window.location.origin}/menu-load.tsx`
+    ?? `${window.location.origin}/menu-load.js`
 let menuItems = (string):MenuItemData => {return null};
 import(menuUrl) // dynamic import
     .then((module) => {
