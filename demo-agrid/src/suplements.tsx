@@ -1,30 +1,7 @@
 import {parse, compareAsc} from 'date-fns' // , format
 // @ts-ignore
 import React from "react";
-// import {MenuItemData} from "mui-nested-menu";
-// import {menuItemsData} from "./menu";
-import {NestedDropdownImg} from "./NestedDropdownImg"; // mui-nested-menu
-import {currentDate, verCount, verShort} from "./version";
-import {MenuItemData} from "mui-nested-menu";
 
-// https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import/with
-// https://stackoverflow.com/questions/34607252/es6-import-module-from-url
-// https://medium.com/@vincent.bocquet/dynamic-import-in-javascript-a-simple-guide-a808cff86458
-
-const queryParams = new URLSearchParams(window.location.search);
-const menuUrl = queryParams.get('menuUrl') ?? queryParams.get('menu')
-    // ?? "https://comps-hyx2izic7a-uc.a.run.app/static/menus/menu-load.js"
-    // ?? "http://127.0.0.1:8080/static/menus/menu-load.js"
-    ?? `${window.location.origin}/menu-load.js`
-console.log('menuUrl='+menuUrl)
-let menuItems = (string):MenuItemData => {return null};
-import(menuUrl) // dynamic import
-    .then((module) => {
-        menuItems = module.menuItemsData
-        console.log(menuItems)
-    })
-    .catch((error) => console.log(`Error= ${error}`));
-const version = `ver 0.1.${verCount} ${verShort} compile ${currentDate} start ${new Date().toISOString().substring(0, 16)}`
 export const height = 25
 
 // https://stackoverflow.com/questions/7346563/loading-local-json-file
@@ -38,7 +15,6 @@ export async function returnJSON(uri: URL) {
         return [{}]
     }
 }
-
 
 export function Image_help() {
     return <img
@@ -60,37 +36,6 @@ export function Image_click(props: {
         title={props.title}
         height={props.height}
         onClick={props.onClick}/>;
-}
-
-export function BarMenu(props: {
-    caption: string, remark: string, onMenu: () => void,
-    onHelp: () => Window, onRefresh: (url: string, title: string) => void
-}) {
-    return <>
-        <a className="Version right">{version}</a>
-        <p id="caption">{props.caption}</p>
-        <p className="Try">{props.remark}</p>
-        <div className="bar" >
-            <NestedDropdownImg
-                menuItemsData={menuItems(props.onRefresh)}
-                MenuProps={{elevation: 3}}
-                ButtonProps={{variant: "outlined"}}
-                onClick={props.onMenu}
-            />
-            <Image_click
-                srs="img/help.png"
-                title={"Help"}
-                height={height}
-                onClick={props.onHelp}
-            />
-            <Image_click
-                srs="img/refresh.png"
-                title={"refresh"}
-                height={height}
-                onClick={() => props.onRefresh("", "")}
-            />
-        </div>
-    </>;
 }
 
 export function filterParams(filterLocalDateAtMidnight: Date, cellValue: string) {

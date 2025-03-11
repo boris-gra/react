@@ -10,9 +10,16 @@ import {
 } from "ag-grid-community";
 // @ts-ignore
 import React, {useState, useMemo} from "react";
-import {returnJSON, BarMenu,dateComparator, filterParams} from "./suplements";
+import {returnJSON,  dateComparator,  Image_click, height, filterParams} from "./suplements";
+import {MenuItemData} from "mui-nested-menu";
+import {menuItemsData} from "./menu";
+import {NestedDropdownImg} from "./NestedDropdownImg";
+import {currentDate, verCount, verShort} from "./version";
+// import {useEffectOnce} from "ag-grid-react/dist/types/src/reactUi/useEffectOnce";
 
 ModuleRegistry.registerModules([AllCommunityModule]);
+
+const version = `ver 0.1.${verCount} ${verShort} compile ${currentDate} start ${new Date().toISOString().substring(0, 16)}`
 if (process.env.NODE_ENV === 'production')
   console.log = () => {}  // block all console.log
 // https://karoldabrowski.com/blog/getting-parameters-from-url-in-a-react-application/
@@ -22,6 +29,26 @@ let urlJson = queryParams.get('url') ?? urlD
 const title = queryParams.get('title') ?? "Greed for json"
 console.log(title);
 console.log(urlJson);
+
+// https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import/with
+// https://stackoverflow.com/questions/34607252/es6-import-module-from-url
+// https://medium.com/@vincent.bocquet/dynamic-import-in-javascript-a-simple-guide-a808cff86458
+const menuUrl = queryParams.get('menuUrl') ?? queryParams.get('menu')
+    // ?? "https://comps-hyx2izic7a-uc.a.run.app/static/menus/menu-load.js"
+    // ?? "http://127.0.0.1:8080/static/menus/menu-load.js"
+    ?? `${window.location.origin}/menu-load.js`
+console.log('menuUrl='+menuUrl)
+let menuItems = (string):MenuItemData => {return null};
+import(menuUrl) // dynamic import
+    .then((module) => {
+      menuItems = module.menuItemsData
+      console.log(menuItems)
+    })
+    .catch((error) => {
+      console.log(`Error= ${error}`)
+      menuItems = menuItemsData
+    });
+setTimeout(() => "do it", 2000) // do it
 let gridApi
 // Create root component
 export const App = () => {
@@ -30,6 +57,10 @@ export const App = () => {
   const [colDefs, setColDefs] = useState<{}[]>(null);
   const [showRemark, setShowRemark] = useState<string>("");
   const [showCaption, setShowCaption] = useState<string>("");
+
+    // useEffectOnce {
+    //
+    // }
 
   const defaultColDef: ColDef = {
     // flex: 1, // no horizontal scrolling
@@ -120,8 +151,34 @@ export const App = () => {
 
   return (
     <div style={{width: "100%", height: "96%"}}>
-      <BarMenu caption={showCaption} remark={showRemark} onMenu={() => console.log('Clicked')}
-               onHelp={() => window.open("html/help.html")} onRefresh={newGreed}/>
+      {/*<BarMenu caption={showCaption} remark={showRemark} onMenu={() => console.log('Clicked')}*/}
+      {/*         onHelp={() => window.open("html/help.html")} onRefresh={newGreed}/>*/}
+
+      <a className="Version right">{version}</a>
+      <p id="caption">{showCaption}</p>
+      <p className="Try">{showRemark}</p>
+      <div className="bar" >
+        <NestedDropdownImg
+            menuItemsData={menuItems(newGreed)}
+            MenuProps={{elevation: 3}}
+            ButtonProps={{variant: "outlined"}}
+            onClick={() => console.log('Clicked')}
+        />
+        <Image_click
+            srs="img/help.png"
+            title={"Help"}
+            height={height}
+            onClick={() => window.open("html/help.html")}
+        />
+        <Image_click
+            srs="img/refresh.png"
+            title={"refresh"}
+            height={height}
+            onClick={() => newGreed("","")}
+        />
+      </div>
+
+
       <AgGridReact
           gridOptions={gridOptions}
           rowData={rowData}
