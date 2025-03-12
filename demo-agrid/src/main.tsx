@@ -3,8 +3,8 @@ import {createRoot} from "react-dom/client";
 import React, {StrictMode} from "react";
 import {App} from "./greed";
 
-if (process.env["NODE_ENV"] === 'production')
-    console.log = () => {}  // block all console.log
+// if (process.env["NODE_ENV"] === 'production')
+//     console.log = () => {}  // block all console.log
 
 // https://stackoverflow.com/questions/45194598/using-process-env-in-typescript
 console.log(process.env.NODE_ENV)

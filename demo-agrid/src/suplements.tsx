@@ -1,18 +1,8 @@
 import {parse, compareAsc} from 'date-fns' // , format
 // @ts-ignore
 import React from "react";
-import {NestedDropdownImg} from "./NestedDropdownImg"; // mui-nested-menu
-import {currentDate, verCount, verShort} from "./version";
-import {menuItemsData} from "./menu";
 
-const version = `ver 0.1.${verCount} ${verShort} compile ${currentDate} start ${new Date().toISOString().substring(0, 16)}`
 export const height = 25
-
-// export async function suplements(uri:URL, jsonf:Function) {
-//     const response = await fetch(uri);
-//     const json = await response.json();
-//     jsonf(json);
-// }
 
 // https://stackoverflow.com/questions/7346563/loading-local-json-file
 export async function returnJSON(uri: URL) {
@@ -25,7 +15,6 @@ export async function returnJSON(uri: URL) {
         return [{}]
     }
 }
-
 
 export function Image_help() {
     return <img
@@ -49,37 +38,6 @@ export function Image_click(props: {
         onClick={props.onClick}/>;
 }
 
-export function BarMenu(props: {
-    caption: string, remark: string, onMenu: () => void,
-    onHelp: () => Window, onRefresh: (url: string, title: string) => void
-}) {
-    return <>
-        <a className="Version right">{version}</a>
-        <p id="caption">{props.caption}</p>
-        <p className="Try">{props.remark}</p>
-        <div className="bar" >
-            <NestedDropdownImg
-                menuItemsData={menuItemsData(props.onRefresh)}
-                MenuProps={{elevation: 3}}
-                ButtonProps={{variant: "outlined"}}
-                onClick={props.onMenu}
-            />
-            <Image_click
-                srs="img/help.png"
-                title={"Help"}
-                height={height}
-                onClick={props.onHelp}
-            />
-            <Image_click
-                srs="img/refresh.png"
-                title={"refresh"}
-                height={height}
-                onClick={() => props.onRefresh("", "")}
-            />
-        </div>
-    </>;
-}
-
 export function filterParams(filterLocalDateAtMidnight: Date, cellValue: string) {
     const cellDate = strToDate(cellValue)
     const dateOnly = new Date(cellDate.getFullYear(), cellDate.getMonth(), cellDate.getDate())
@@ -88,7 +46,7 @@ export function filterParams(filterLocalDateAtMidnight: Date, cellValue: string)
 
 function strToDate(cellValue: string) {
     if (cellValue === '' || cellValue === undefined) return new Date()
-    let dateFormat
+    let dateFormat:string
     if (cellValue.indexOf(".") == 2 && cellValue.length == 10)
         dateFormat = "dd.MM.yyyy"
     else if (cellValue.indexOf("/") == 2 && cellValue.length == 10)
@@ -109,3 +67,8 @@ export function dateComparator(date1: string, date2: string) {
 }
 
 
+// export async function suplements(uri:URL, jsonf:Function) {
+//     const response = await fetch(uri);
+//     const json = await response.json();
+//     jsonf(json);
+// }
