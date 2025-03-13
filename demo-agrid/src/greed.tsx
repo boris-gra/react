@@ -37,12 +37,7 @@ export const App = () => {
         console.log("useEffect")
         // https://karoldabrowski.com/blog/getting-parameters-from-url-in-a-react-application/
         const queryParams = new URLSearchParams(window.location.search);
-        const urlD = "https://www.ag-grid.com/example-assets/olympic-winners.json"
-        urlJson = queryParams.get('url') ?? urlD
-        title = queryParams.get('title') ?? "Greed for json"
-        console.log(title);
-        console.log(urlJson);
-
+        const urlDefault = "https://www.ag-grid.com/example-assets/olympic-winners.json"
         const menuUrl = queryParams.get('menuUrl') ?? queryParams.get('menu')
             // ?? "https://comps-hyx2izic7a-uc.a.run.app/static/menus/menu-load.js"
             // ?? "http://127.0.0.1:8080/static/menus/menu-load.js"
@@ -51,6 +46,15 @@ export const App = () => {
         import(menuUrl) // dynamic import
             .then((module) => {
                 menuItems = module.menuItemsData
+                const title_uri = menuItems(null).items
+                    .filter(row => row.items == undefined
+                        && row.callback.toString().indexOf('http') >= 0)
+                    .map(row => {
+                        return {title: row.label, uri: row.callback.toString().split('"')[1]}
+                    })[0]
+                console.log(title_uri)
+                urlJson = queryParams.get('url') ?? title_uri.uri ?? urlDefault
+                title = queryParams.get('title') ?? title_uri.title ?? "Greed for json"
                 refresh(urlJson, title);
             })
             .catch((error) => {

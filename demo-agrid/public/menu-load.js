@@ -1,14 +1,3 @@
-// import {MenuItemData } from 'mui-nested-menu';
-// @ts-ignore
-// import React from "react";
-// import {Image_help} from "./suplements";
-
-// import {Image_help} from "../src/suplements";
-// import React from "react";
-
-// import {MenuItemData} from "mui-nested-menu";
-// import {Image_help} from "../src/suplements";
-// import React from "react";
 
 export function menuItemsData(newGreed)  {
     const defColor = {color: '#0033cc',bgcolor: '#c6ecc6'}
@@ -19,11 +8,9 @@ export function menuItemsData(newGreed)  {
         label: 'menu',
         items: [
             {
-                label: 'Help',
-                // leftIcon: <Help />,
-                // rightIcon: <Image_help/>,
-                callback: () => window.open("html/help.html"),
-                sx: {color: 'braun',bgcolor: 'yellow'},
+                label: 'Clients 1',
+                callback: (_, item) => newGreed("https://dsv-hyx2izic7a-uc.a.run.app/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'", item.label),
+                sx: defColor
             },
             {
                 label: 'Olympic winners',
@@ -31,17 +18,7 @@ export function menuItemsData(newGreed)  {
                 sx: defColor
             },
             {
-                label: 'Clients',
-                callback: (_, item) => newGreed(`${baseUrl}/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'`, item.label),
-                sx: defColor
-            },
-            {
                 label: 'Clients 2',
-                callback: (_, item) => newGreed(`${baseUrl}/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'`, item.label),
-                sx: defColor
-            },
-            {
-                label: 'Clients 3',
                 callback: (_, item) => newGreed(`${baseUrl}/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'`, item.label),
                 sx: defColor
             },
