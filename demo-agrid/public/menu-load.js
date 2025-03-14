@@ -1,25 +1,26 @@
 
 export function menuItemsData(newGreed)  {
     const defColor = {color: '#0033cc',bgcolor: '#c6ecc6'}
-    const baseUrl = 'https://dsv-hyx2izic7a-uc.a.run.app'
-    const baseUrlKoyeb = 'https://query-gra.koyeb.app'
+    const baseUrl = 'https://query-gra-hyx2izic7a-uc.a.run.app'
+    // const baseUrlKoyeb = 'https://query-gra.koyeb.app'
     const baseUrlQuery = 'https://query-gra-hyx2izic7a-uc.a.run.app'
+    const baseUrlDSV = 'https://dsv-hyx2izic7a-uc.a.run.app'
     return  {
         label: 'menu',
         items: [
-            {
-                label: 'Clients 1',
-                callback: (_, item) => newGreed("https://dsv-hyx2izic7a-uc.a.run.app/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'", item.label),
-                sx: defColor
-            },
             {
                 label: 'Olympic winners',
                 callback: (_, item) => newGreed("https://www.ag-grid.com/example-assets/olympic-winners.json", item.label),
                 sx: defColor
             },
             {
-                label: 'Clients 2',
-                callback: (_, item) => newGreed(`${baseUrl}/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'`, item.label),
+                label: 'Clients query',
+                callback: (_, item) => newGreed("https://query-gra-hyx2izic7a-uc.a.run.app/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'", item.label),
+                sx: defColor
+            },
+            {
+                label: 'Clients dsv',
+                callback: (_, item) => newGreed(`${baseUrlDSV}/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'`, item.label),
                 sx: defColor
             },
             {
@@ -28,23 +29,23 @@ export function menuItemsData(newGreed)  {
                 delay: 300,
                 items: [
                     {
-                        label: 'Today  (dsv)',
-                        callback: (_, item) => newGreed(`${baseUrl}/bd/daas_nma/jsonPG/v_history/ and  date(write_date)=current_date  order by id desc`, item.label),
-                        sx: defColor
-                    },
-                    {
                         label: 'Today (query)',
                         callback: (_, item) => newGreed(`${baseUrlQuery}/bd/daas_nma/jsonPG/v_history/ and  date(write_date)=current_date  order by id desc`, item.label),
                         sx: defColor
                     },
                     {
-                        label: 'Month (dsv)',
-                        callback: (_, item) => newGreed(`${baseUrl}/bd/daas_nma/jsonPG/v_history/ and  date(write_date)>=cast(TO_CHAR(NOW(), 'yyyy-mm-01')as date) order by id desc`, item.label),
+                        label: 'Month (query)',
+                        callback: (_, item) => newGreed(`${baseUrlQuery}/bd/daas_nma/jsonPG/v_history/ and  date(write_date)>=cast(TO_CHAR(NOW(), 'yyyy-mm-01')as date) order by id desc`, item.label),
                         sx: defColor
                     },
                     {
-                        label: 'Month (koeb)',
-                        callback: (_, item) => newGreed(`${baseUrlKoyeb}/bd/daas_nma/jsonPG/v_history/ and  date(write_date)>=cast(TO_CHAR(NOW(), 'yyyy-mm-01')as date) order by id desc`, item.label),
+                        label: 'Month (dsv)',
+                        callback: (_, item) => newGreed(`${baseUrlDSV}/bd/daas_nma/jsonPG/v_history/ and  date(write_date)>=cast(TO_CHAR(NOW(), 'yyyy-mm-01')as date) order by id desc`, item.label),
+                        sx: defColor
+                    },
+                    {
+                        label: 'Today  (dsv)',
+                        callback: (_, item) => newGreed(`${baseUrlDSV}/bd/daas_nma/jsonPG/v_history/ and  date(write_date)=current_date  order by id desc`, item.label),
                         sx: defColor
                     },
                     {
@@ -65,13 +66,13 @@ export function menuItemsData(newGreed)  {
                         items: [
                             {
                                 label: 'Country codes',
-                                callback: (_, item) => newGreed(`${baseUrlKoyeb}/bd/vpn-gra/jsonPG/bigquery-public-data.country_codes.country_codes`, item.label),
+                                callback: (_, item) => newGreed(`${baseUrlQuery}/bd/vpn-gra/jsonPG/bigquery-public-data.country_codes.country_codes`, item.label),
                                 sx: defColor,
                                 disabled: false,
                             },
                             {
                                 label: 'Country codes start "A"',
-                                callback: (_, item) => newGreed(`${baseUrlKoyeb}/bd/vpn-gra/jsonPG/bigquery-public-data.country_codes.country_codes / and starts_with(alpha_2_code,'A')`, item.label),
+                                callback: (_, item) => newGreed(`${baseUrlQuery}/bd/vpn-gra/jsonPG/bigquery-public-data.country_codes.country_codes / and starts_with(alpha_2_code,'A')`, item.label),
                                 sx: defColor,
                                 disabled: false,
                             },
