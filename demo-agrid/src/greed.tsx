@@ -12,16 +12,18 @@ import {
 import React, {useState, useMemo, useEffect} from "react";
 import {returnJSON,  dateComparator,  Image_click, height, filterParams} from "./suplements";
 import {MenuItemData} from "mui-nested-menu";
-import {menuItemsData} from "./menu";
 import {NestedDropdownImg} from "./NestedDropdownImg";
 import {currentDate, verCount, verShort} from "./version";
 
 ModuleRegistry.registerModules([AllCommunityModule]);
 
+// https://chromewebstore.google.com/search/CORS%20Unblock
+// "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe" --user-data-dir="f:\dir_session\css1" --disable-web-security --allow-file-access-from-files
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import/with
 // https://stackoverflow.com/questions/34607252/es6-import-module-from-url
 // https://medium.com/@vincent.bocquet/dynamic-import-in-javascript-a-simple-guide-a808cff86458
 const version = `ver 0.1.${verCount} ${verShort} compile ${currentDate} start ${new Date().toISOString().substring(0, 16)}`
+const queryParams = new URLSearchParams(window.location.search);
 let urlJson
 let title
 let menuItems = (string):MenuItemData => {return null};
@@ -36,31 +38,22 @@ export const App = () => {
     useEffect(() =>{
         console.log("useEffect")
         // https://karoldabrowski.com/blog/getting-parameters-from-url-in-a-react-application/
-        const queryParams = new URLSearchParams(window.location.search);
         const urlDefault = "https://www.ag-grid.com/example-assets/olympic-winners.json"
-        const menuUrl = queryParams.get('menuUrl') ?? queryParams.get('menu')
+        const menuUrl = queryParams.get('menu')
             // ?? "https://comps-hyx2izic7a-uc.a.run.app/static/menus/menu-load.js"
             // ?? "http://127.0.0.1:8080/static/menus/menu-load.js"
             ?? `${window.location.origin}/menu-load.js`
         console.log('menuUrl='+menuUrl)
+        setShowRemark(`Trying load menu ${menuUrl.substring(0,10)} ...`)
         import(menuUrl) // dynamic import
             .then((module) => {
                 menuItems = module.menuItemsData
-                const title_uri = menuItems(null).items
-                    .filter(row => row.items == undefined
-                        && row.callback.toString().indexOf('http') >= 0)
-                    .map(row => {
-                        return {title: row.label, uri: row.callback.toString().split('"')[1]}
-                    })[0]
-                console.log(title_uri)
-                urlJson = queryParams.get('url') ?? title_uri.uri ?? urlDefault
-                title = queryParams.get('title') ?? title_uri.title ?? "Greed for json"
-                refresh(urlJson, title);
+                getUrlTitle(urlDefault)
+                setShowRemark("")
             })
             .catch((error) => {
                 console.log(`Error= ${error}`)
-                menuItems = menuItemsData
-                refresh(urlJson, title);
+                setShowRemark("MENU:"+error)
             });
     }, [])
 
@@ -238,6 +231,19 @@ export const App = () => {
       gridApi.applyColumnState({defaultState: {sort: null},}) // reset sort for a similar column
       refresh(url, title)
     }
+  }
+
+  function getUrlTitle(urlDefault: string) {
+      const title_uri = menuItems(newGreed).items
+          .filter(row => row.items == undefined
+              && row.callback.toString().indexOf('http') >= 0)
+          .map(row => {
+              return {title: row.label, uri: row.callback.toString().split('"')[1]}
+          })[0]
+      console.log(title_uri)
+      urlJson = queryParams.get('url') ?? title_uri.uri ?? urlDefault
+      title = queryParams.get('title') ?? title_uri.title ?? "Greed for json"
+      refresh(urlJson, title);
   }
 
 };

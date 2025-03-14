@@ -65,6 +65,38 @@ function strToDate(cellValue: string) {
 export function dateComparator(date1: string, date2: string) {
     return compareAsc(strToDate(date1), strToDate(date2))
 }
+// https://muhimasri.com/blogs/how-to-save-files-in-javascript/
+// https://storage.googleapis.com/public-gra/menus/menu-gra.js
+export async function downloadFile(url, filename) {
+    try {
+        console.log(`downloadFile ${url}`)
+        const response = await fetch(url, {
+            headers: {
+                Accept:
+                    "application/json, text/plain,application/zip, image/png, image/jpeg, image/*",
+            },
+        });
+        if (!response.ok) {
+            alert( new Error(`HTTP error! status: ${response.status}`));
+        }
+        const blob = await response.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        saveFile(blobUrl, filename);
+        URL.revokeObjectURL(blobUrl);
+    } catch (err) {
+        console.error("Error in fetching and downloading file:", err);
+    }
+}
+
+function saveFile(url, filename) {
+    console.log(`saveFile ${url}`)
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename || "file-name";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+}
 
 
 // export async function suplements(uri:URL, jsonf:Function) {
