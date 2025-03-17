@@ -1,0 +1,57 @@
+#https://dev-mus.medium.com/how-to-deploy-a-vite-react-app-using-nginx-server-d7190a29d8cd
+FROM node:slim as build
+
+RUN apt-get update && apt-get install -y git
+
+ARG GIT="https://github.com/borisgra/react.git"
+ENV GIT=$GIT
+ARG BRANCH="master"
+ENV BRANCH=$BRANCH
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm install
+
+COPY . .
+
+#https://stackoverflow.com/questions/35134713/disable-cache-for-specific-run-commands
+#ADD "https://currentmillis.com/time/minutes-since-unix-epoch.php" skipcache
+RUN git clone --single-branch --branch $BRANCH $GIT /app-git
+
+WORKDIR /app-git
+RUN echo "export const verCount='$(git rev-list --first-parent --count HEAD)'"  > /app/src/version.tsx  && \
+    echo "export const verShort='$(git rev-parse --verify --short HEAD)'" >> /app/src/version.tsx && \
+    echo "export const currentDate='$(date '+%Y-%m-%d %H:%M')'" >> /app/src/version.tsx
+
+WORKDIR /app
+
+RUN npm run build
+
+# Use Nginx as the production server
+#FROM nginx:stable-alpine
+FROM python:3-alpine
+RUN apk add --no-cache \
+	nginx \
+	bash
+RUN pip install Flask
+ENV TINI_VERSION v0.18.0
+ADD https://github.com/krallin/tini/releases/download/${TINI_VERSION}/tini-static /tini
+RUN chmod +x /tini
+
+# Copy the built React app to Nginx's web server directory
+COPY --from=build /app/dist /usr/share/nginx/html
+
+WORKDIR /app
+COPY /static/*.* ./static/
+COPY app.py start.sh ./
+#COPY nginx-flask.conf /etc/nginx/conf.d
+
+COPY nginx-flask.conf nginx.conf
+#COPY nginx_2.conf nginx.conf
+
+#CMD ["nginx", "-g", "daemon off;"]
+ENTRYPOINT ["/tini", "--", "./start.sh"]
+
+#--no-cache  --progress=plain
