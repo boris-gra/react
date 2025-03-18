@@ -1,0 +1,57 @@
+#https://dev-mus.medium.com/how-to-deploy-a-vite-react-app-using-nginx-server-d7190a29d8cd
+FROM node:slim as build
+
+RUN apt-get update && apt-get install -y git
+
+ARG GIT="https://github.com/borisgra/react.git"
+ENV GIT=$GIT
+ARG BRANCH="master"
+ENV BRANCH=$BRANCH
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm install
+
+COPY . .
+
+#https://stackoverflow.com/questions/35134713/disable-cache-for-specific-run-commands
+#ADD "https://currentmillis.com/time/minutes-since-unix-epoch.php" skipcache
+RUN git clone --single-branch --branch $BRANCH $GIT /app-git
+
+WORKDIR /app-git
+RUN echo "export const verCount='$(git rev-list --first-parent --count HEAD)'"  > /app/src/version.tsx  && \
+    echo "export const verShort='$(git rev-parse --verify --short HEAD)'" >> /app/src/version.tsx && \
+    echo "export const currentDate='$(date '+%Y-%m-%d %H:%M')'" >> /app/src/version.tsx
+
+WORKDIR /app
+
+RUN npm run build
+
+# Use Nginx as the production server
+# Use Flask as backen server
+#https://github.com/ahmetb/multi-process-container-lazy-solution/blob/master/README.md
+FROM nginx:stable-alpine
+RUN apk add --no-cache \
+    python3 \
+    py3-requests \
+    py3-flask \
+	bash
+#    py3-pip \
+
+ENV TINI_VERSION v0.18.0
+ADD https://github.com/krallin/tini/releases/download/${TINI_VERSION}/tini-static /tini
+RUN chmod +x /tini
+
+COPY --from=build /app/dist /usr/share/nginx/html
+COPY nginx-default.conf /etc/nginx/conf.d
+
+WORKDIR /app
+COPY app.py start.sh ./
+RUN mkdir /usr/share/nginx/html/menus
+
+ENTRYPOINT ["/tini", "--", "./start.sh"]
+#CMD ["nginx", "-g", "daemon off;"]
+
+#--no-cache  --progress=plain
