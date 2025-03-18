@@ -1,14 +1,14 @@
 #https://github.com/ahmetb/multi-process-container-lazy-solution/blob/master/README.md
 FROM nginx:stable-alpine
 #FROM python:3-alpine
-#
+
 RUN apk add --no-cache \
     python3 \
-    py3-pip \
+    py3-requests \
     py3-flask \
 	bash
+#    py3-pip \
 
-#RUN pip install Flask
 ENV TINI_VERSION v0.18.0
 ADD https://github.com/krallin/tini/releases/download/${TINI_VERSION}/tini-static /tini
 RUN chmod +x /tini
@@ -19,6 +19,7 @@ COPY ./dist /usr/share/nginx/html
 WORKDIR /src
 COPY app.py start.sh ./
 COPY nginx-default.conf /etc/nginx/conf.d
+RUN mkdir menus
 
 ENTRYPOINT ["/tini", "--", "./start.sh"]
 #CMD ["nginx", "-g", "daemon off;"]
