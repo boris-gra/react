@@ -31,7 +31,7 @@ def load_and_save():
     print(url)
     result = requests.get(url)
     if (result.status_code == 200):
-        with open('menus/' + name, 'w') as f:
+        with open('/usr/share/nginx/html/menus/' + name, 'w') as f:
             f.write(result.text)
     return 'Code=' + str(result.status_code)
 

@@ -47,9 +47,9 @@ RUN chmod +x /tini
 COPY --from=build /app/dist /usr/share/nginx/html
 COPY nginx-default.conf /etc/nginx/conf.d
 
-WORKDIR /src
+WORKDIR /app
 COPY app.py start.sh ./
-RUN mkdir menus
+RUN mkdir /usr/share/nginx/html/menus
 
 ENTRYPOINT ["/tini", "--", "./start.sh"]
 #CMD ["nginx", "-g", "daemon off;"]
