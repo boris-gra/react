@@ -4,7 +4,7 @@ from datetime import datetime
 
 app = Flask(__name__)
 
-@app.route('/')
+@app.route('/flask')
 def hello_world():
     return 'Hello from the server, the time is {}'.format(datetime.now())
 

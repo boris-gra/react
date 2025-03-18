@@ -30,28 +30,28 @@ WORKDIR /app
 RUN npm run build
 
 # Use Nginx as the production server
-#FROM nginx:stable-alpine
-FROM python:3-alpine
+# Use Flask as backen server
+#https://github.com/ahmetb/multi-process-container-lazy-solution/blob/master/README.md
+FROM nginx:stable-alpine
 RUN apk add --no-cache \
-	nginx \
+    python3 \
+    py3-pip \
+    py3-flask \
 	bash
-RUN pip install Flask
+
+#RUN pip install Flask
 ENV TINI_VERSION v0.18.0
 ADD https://github.com/krallin/tini/releases/download/${TINI_VERSION}/tini-static /tini
 RUN chmod +x /tini
 
-# Copy the built React app to Nginx's web server directory
-COPY --from=build /app/dist /usr/share/nginx/html
+#./dist comment in .dockerignore
+COPY ./dist /usr/share/nginx/html
 
-WORKDIR /app
-COPY /static/*.* ./static/
+WORKDIR /src
 COPY app.py start.sh ./
-#COPY nginx-flask.conf /etc/nginx/conf.d
+COPY nginx-default.conf /etc/nginx/conf.d
 
-COPY nginx-flask.conf nginx.conf
-#COPY nginx_2.conf nginx.conf
-
-#CMD ["nginx", "-g", "daemon off;"]
 ENTRYPOINT ["/tini", "--", "./start.sh"]
+#CMD ["nginx", "-g", "daemon off;"]
 
 #--no-cache  --progress=plain
