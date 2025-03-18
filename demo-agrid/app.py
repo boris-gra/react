@@ -10,7 +10,7 @@ app = Flask(__name__)
 def hello_world():
     return 'Hello from the server, the time is {}'.format(datetime.now())
 
-@app.route('/menu', methods=['GET', 'POST'])
+@app.route('/save', methods=['GET', 'POST'])
 def load():
     return load_and_save()
 
