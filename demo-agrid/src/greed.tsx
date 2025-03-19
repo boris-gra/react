@@ -39,10 +39,12 @@ export const App = () => {
         console.log("useEffect")
         // https://karoldabrowski.com/blog/getting-parameters-from-url-in-a-react-application/
         const urlDefault = "https://www.ag-grid.com/example-assets/olympic-winners.json"
-        const menuUrl = queryParams.get('menu')
+        let menuUrl = queryParams.get('menu')
             // ?? "https://comps-hyx2izic7a-uc.a.run.app/static/menus/menu-load.js"
             // ?? "http://127.0.0.1:8080/static/menus/menu-load.js"
             ?? `${window.location.origin}/menu-load.js`
+        if (menuUrl.indexOf('http') < 0)
+            menuUrl = `${window.location.origin}/menus/${menuUrl}`
         console.log('menuUrl='+menuUrl)
         setShowRemark(`Trying load menu ${menuUrl.substring(0,10)} ...`)
         import(menuUrl) // dynamic import

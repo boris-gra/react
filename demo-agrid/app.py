@@ -3,6 +3,9 @@ from flask import Flask
 from flask import request
 import requests
 from datetime import datetime
+from urllib.parse import urlparse
+
+#  https://drive.usercontent.google.com/download?id=1Jick0kJZEodu9wLcI4Qm60RfS4IpJCGA&export=download&authuser=0&confirm=t&uuid=99377f78-2518-4d86-a2ee-6194068030b1&at=AEz70l4UYvkw6WJSHrWnnYwIQ21c%3A1742373907581
 
 app = Flask(__name__)
 
@@ -29,6 +32,9 @@ def load_and_save():
         if 'name' in resp:
             name = resp['name']
     print(url)
+    parsed_uri = urlparse(url )
+    host = '{uri.scheme}://{uri.netloc}/'.format(uri=parsed_uri)
+    print(host)
     result = requests.get(url)
     if (result.status_code == 200):
         with open('/usr/share/nginx/html/menus/' + name, 'w') as f:

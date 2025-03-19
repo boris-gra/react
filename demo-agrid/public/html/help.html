@@ -8,12 +8,15 @@
 <body>
 <H2 style="text-align: center;">Help </H2>
 <pre>
-    Url parameters:
-     url - link to json
+  Parameters:
+    site?menu=...&title=...&h=y
      title - title tab in browser
      history or hist or h - use browser tab history (use y or yes)
-     menu - load personal menu. Exampl: <a href="../menu-load.js">menu-load.js</a>
-    example: site?url=...&title=...&h=y
+     menu - load personal menu (url ("http...") or name ("text")). Exampl: <a href="../menu-load.js">menu-load.js</a>
+    site/save?url=http...&name=my-menu  - save menu from url by name on this site
+     url - link to menu
+     name - name menu on this site
+    site/flask - test Flask
 
     Selection row by space key or left key mouse
     Ctrl or Shift for multiselection
@@ -22,6 +25,7 @@
     Ctrl+c - copy marked row in memory in text (then paste by Ctrl+v)
     Alt+c - copy marked row in memory in json (then paste by Ctrl+v)
 </pre>
+<!--url - link to menu (on others site or Google disk (need direct link (<a href="https://web-valley.ru/servises/pryamaya-ssylka-na-gugl-disk#generate">create direct link from Google link</a> !>
 
 </body>
 </html>
