@@ -17,13 +17,14 @@ RUN npm install
 COPY . .
 
 #https://stackoverflow.com/questions/35134713/disable-cache-for-specific-run-commands
-#ADD "https://currentmillis.com/time/minutes-since-unix-epoch.php" skipcache
+ADD "https://currentmillis.com/time/minutes-since-unix-epoch.php" skipcache
 RUN git clone --single-branch --branch $BRANCH $GIT /app-git
 
 WORKDIR /app-git
 RUN echo "export const verCount='$(git rev-list --first-parent --count HEAD)'"  > /app/src/version.tsx  && \
-    echo "export const verShort='$(git rev-parse --verify --short HEAD)'" >> /app/src/version.tsx && \
+    echo "export const verShort='$(git rev-parse --verify --short HEAD) flask'" >> /app/src/version.tsx && \
     echo "export const currentDate='$(date '+%Y-%m-%d %H:%M')'" >> /app/src/version.tsx
+RUN cat /app/src/version.tsx
 
 WORKDIR /app
 
