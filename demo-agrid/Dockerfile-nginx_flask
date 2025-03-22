@@ -41,9 +41,9 @@ RUN apk add --no-cache \
 	bash
 #    py3-pip \
 
-ENV TINI_VERSION v0.18.0
-ADD https://github.com/krallin/tini/releases/download/${TINI_VERSION}/tini-static /tini
-RUN chmod +x /tini
+#ENV TINI_VERSION v0.19.0
+#ADD https://github.com/krallin/tini/releases/download/${TINI_VERSION}/tini-static /tini
+#RUN chmod +x /tini
 
 COPY --from=build /app/dist /usr/share/nginx/html
 COPY nginx-default.conf /etc/nginx/conf.d
@@ -52,7 +52,7 @@ WORKDIR /app
 COPY app.py start.sh ./
 RUN mkdir /usr/share/nginx/html/menus
 
-ENTRYPOINT ["/tini", "--", "./start.sh"]
-#CMD ["nginx", "-g", "daemon off;"]
+ENTRYPOINT ["bash",  "./start.sh"]
+#ENTRYPOINT ["/tini", "--", "./start.sh"]
 
 #--no-cache  --progress=plain

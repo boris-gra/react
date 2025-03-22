@@ -22,8 +22,6 @@ ModuleRegistry.registerModules([AllCommunityModule]);
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import/with
 // https://stackoverflow.com/questions/34607252/es6-import-module-from-url
 // https://medium.com/@vincent.bocquet/dynamic-import-in-javascript-a-simple-guide-a808cff86458
-console.log('verShort')
-console.log(verShort)
 const version = `ver 0.1.${verCount} ${verShort} compile ${currentDate} start ${new Date().toISOString().substring(0, 16)}`
 const queryParams = new URLSearchParams(window.location.search);
 let urlJson
