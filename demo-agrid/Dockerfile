@@ -19,7 +19,6 @@ COPY nginx-default.conf /etc/nginx/conf.d
 
 WORKDIR /app
 COPY app.py start.sh ./
-RUN mkdir /usr/share/nginx/html/menus
 
 ENTRYPOINT ["/tini", "--", "./start.sh"]
 #CMD ["nginx", "-g", "daemon off;"]

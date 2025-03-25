@@ -11,7 +11,6 @@ import {
 // @ts-ignore
 import React, {useState, useMemo, useEffect} from "react";
 import {returnJSON,  dateComparator,  Image_click, height, filterParams} from "./suplements";
-import {MenuItemData} from "mui-nested-menu";
 import {NestedDropdownImg} from "./NestedDropdownImg";
 import {currentDate, verCount, verShort} from "./version";
 
@@ -26,7 +25,7 @@ const version = `ver 0.1.${verCount} ${verShort} compile ${currentDate} start ${
 const queryParams = new URLSearchParams(window.location.search);
 let urlJson
 let title
-let menuItems = (string):MenuItemData => {return null};
+let menuItems = (_: (url: string, title: string) => void) => {return null};
 let gridApi
 
 export const App = () => {
@@ -42,7 +41,7 @@ export const App = () => {
         let menuUrl = queryParams.get('menu')
             // ?? "https://comps-hyx2izic7a-uc.a.run.app/static/menus/menu-load.js"
             // ?? "http://127.0.0.1:8080/static/menus/menu-load.js"
-            ?? `${window.location.origin}/menu-load.js`
+            ?? `${window.location.origin}/menus/menu-load.js`
         if (menuUrl.indexOf('http') < 0)
             menuUrl = `${window.location.origin}/menus/${menuUrl}`
         console.log('menuUrl='+menuUrl)

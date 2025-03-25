@@ -25,7 +25,6 @@ def load():
 
 def load_and_save():
     print('load')
-    files_list = []
     name = ''
     url =  "https://storage.googleapis.com/public-gra/menus/menu-gra.js"
     # http://127.0.0.1:8080/load?url=https://storage.googleapis.com/public-gra/menus/menu-gra.js
@@ -37,15 +36,18 @@ def load_and_save():
             url = resp['url']
         if 'name' in resp:
             name = resp['name']
+        else:
+            name = str(url).split("/")[-1]
     print(url)
     parsed_uri = urlparse(url )
     host = '{uri.scheme}://{uri.netloc}/'.format(uri=parsed_uri)
     print(host)
     mypath = '/usr/share/nginx/html/menus/'
     rez = ''
-    if ( name !=''):
+    if name !='':
         result = requests.get(url)
-        if (result.status_code == 200):
+        if result.status_code == 200:
+#             print(mypath + name)
             with open(mypath + name, 'w') as f:
                 f.write(result.text)
         rez = 'Code={} <BR>'.format(result.status_code)

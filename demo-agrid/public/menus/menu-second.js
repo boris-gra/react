@@ -1,26 +1,19 @@
-
 export function menuItemsData(newGreed)  {
     const defColor = {color: '#0033cc',bgcolor: '#c6ecc6'}
     const baseUrl = 'https://query-gra-hyx2izic7a-uc.a.run.app'
-    // const baseUrlKoyeb = 'https://query-gra.koyeb.app'
     const baseUrlQuery = 'https://query-gra-hyx2izic7a-uc.a.run.app'
     const baseUrlDSV = 'https://dsv-hyx2izic7a-uc.a.run.app'
     return  {
         label: 'menu',
         items: [
             {
-                label: 'Olympic winners',
+                label: 'Olympic winners (second)',
                 callback: (_, item) => newGreed("https://www.ag-grid.com/example-assets/olympic-winners.json", item.label),
                 sx: defColor
             },
             {
                 label: 'Clients query',
                 callback: (_, item) => newGreed("https://query-gra-hyx2izic7a-uc.a.run.app/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'", item.label),
-                sx: defColor
-            },
-            {
-                label: 'Clients dsv',
-                callback: (_, item) => newGreed(`${baseUrlDSV}/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'`, item.label),
                 sx: defColor
             },
             {
@@ -85,6 +78,16 @@ export function menuItemsData(newGreed)  {
                         disabled: true,
                     },
                 ],
+            },
+            {
+                label: 'menu load',
+                callback: () => window.open(`${window.location.origin}?menu=menu-load.js`, "_self"),
+                sx: {color: 'green',bgcolor: '#c6ecc6'},
+            },
+            {
+                label: 'list menu on site',
+                callback: () => window.open(`${window.location.origin}/save/`, ""),
+                sx: {color: 'braun',bgcolor: '#c6ecc6'},
             },
         ],
     }
