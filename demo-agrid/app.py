@@ -8,15 +8,25 @@ from urllib.parse import urlparse
 # import glob # files_list = glob.glob(mypath+"*") # full path
 from os import listdir
 from os.path import isfile, join
+import subprocess
 
 
 #  https://drive.usercontent.google.com/download?id=1Jick0kJZEodu9wLcI4Qm60RfS4IpJCGA&export=download&authuser=0&confirm=t&uuid=99377f78-2518-4d86-a2ee-6194068030b1&at=AEz70l4UYvkw6WJSHrWnnYwIQ21c%3A1742373907581
 
 app = Flask(__name__)
 
+title = '''
+    <head>
+        <meta charset="UTF-8">
+        <title>Greed (flask)</title>
+        <link rel="icon" type="image/svg+xml" href="../react.svg" />
+    </head>
+    '''
+
 @app.route('/flask')
 def hello_world():
-    return 'Hello from the server, the time is {}'.format(datetime.now())
+    return '{} Hello from the server, the time is {} <br> {}' \
+        .format(title,datetime.now(),run_com())
 
 @app.route('/save', methods=['GET', 'POST'])
 def load():
@@ -44,7 +54,7 @@ def load_and_save():
     print(host)
     mypath = '/usr/share/nginx/html/menus/'
     rez = ''
-    if name !='':
+    if name != '':
         result = requests.get(url)
         if result.status_code == 200:
 #             print(mypath + name)
@@ -53,7 +63,24 @@ def load_and_save():
         rez = 'Code={} <BR>'.format(result.status_code)
     files_list = [f for f in listdir(mypath) if isfile(join(mypath, f))]
     print(files_list)
-    return '{} Menus: {}'.format(rez,str(files_list))
+    return '{}    {} Menus: {}'.format(title,rez, str(files_list))
+
+def run_com():
+    com = ''
+    resp = request.get_json(silent=True)
+    if not resp:
+        resp = request.args
+    if resp:
+        if 'com' in resp:
+            com = resp['com']
+    rez = 'command:  {} <br>'.format(com)
+    result = ''
+    try:
+        result = subprocess.check_output(com, shell = True, executable = "/bin/bash", stderr = subprocess.STDOUT)
+    except subprocess.CalledProcessError as cpe:
+        result = cpe.output
+    finally:
+        return 'command:  {} <br>'.format(com) + result.decode("utf-8").replace('\n','<br>')
 
 if __name__ == "__main__":
     app.run(debug=True,host='0.0.0.0',port=int(os.environ.get('PORT')))
