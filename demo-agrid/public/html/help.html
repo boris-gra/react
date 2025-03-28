@@ -21,6 +21,7 @@
     site/save/ - list menus on this site
     site/flask/ - test Flask
         com - command bush ( example: site/flask/?com=ls -all
+        pass - password (need for all command, except: ls, cd, more
 
     Selection row by space key or left key mouse
     Ctrl or Shift for multiselection
@@ -30,8 +31,10 @@
     Alt+c - copy marked row in memory in json (then paste by Ctrl+v)
 
     docker (if flask):
+    image - borisgra/greed
     /usr/share/nginx/html - root site
     /usr/share/nginx/html/menus - save menus folder
+    env var PASS - for pass flask com
 </pre>
 
 </body>

@@ -5,7 +5,6 @@ import requests
 from datetime import datetime
 from urllib.parse import urlparse
 # https://stackoverflow.com/questions/3207219/how-do-i-list-all-files-of-a-directory
-# import glob # files_list = glob.glob(mypath+"*") # full path
 from os import listdir
 from os.path import isfile, join
 import subprocess
@@ -67,20 +66,24 @@ def load_and_save():
 
 def run_com():
     com = ''
+    pass_com = ''
     resp = request.get_json(silent=True)
     if not resp:
         resp = request.args
     if resp:
         if 'com' in resp:
             com = resp['com']
-    rez = 'command:  {} <br>'.format(com)
-    result = ''
-    try:
-        result = subprocess.check_output(com, shell = True, executable = "/bin/bash", stderr = subprocess.STDOUT)
-    except subprocess.CalledProcessError as cpe:
-        result = cpe.output
-    finally:
-        return 'command:  {} <br>'.format(com) + result.decode("utf-8").replace('\n','<br>')
+        if 'pass' in resp:
+            pass_com = resp['pass']
+    pass_env = os.getenv('PASS', '12345')
+    if (pass_com == pass_env) or com.startswith('ls') or com.startswith('cd') or com.startswith('more'):
+        try:
+            result = subprocess.check_output(com, shell = True, executable = "/bin/bash", stderr = subprocess.STDOUT)
+        except subprocess.CalledProcessError as cpe:
+            result = cpe.output
+    else:
+        result = b'NEEDED PASSWORD !!!'
+    return 'command:  {} <br>'.format(com) + result.decode("utf-8").replace('\n','<br>')
 
 if __name__ == "__main__":
     app.run(debug=True,host='0.0.0.0',port=int(os.environ.get('PORT')))
