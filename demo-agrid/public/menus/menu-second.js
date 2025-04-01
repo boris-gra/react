@@ -81,12 +81,12 @@ export function menuItemsData(newGreed)  {
             },
             {
                 label: 'menu load',
-                callback: () => window.open('?menu=menu-load.js', "_self"),
+                callback: () => open('?menu=menu-load.js', "_self"),
                 sx: {color: 'green',bgcolor: '#c6ecc6'},
             },
             {
                 label: 'list menu on site',
-                callback: () => window.open('/save/', ""),
+                callback: () => open('/save/', ""),
                 sx: {color: 'braun',bgcolor: '#c6ecc6'},
             },
         ],

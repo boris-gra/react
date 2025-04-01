@@ -92,22 +92,22 @@ export function menuItemsData(newGreed)  {
             },
             {
                 label: 'menu load',
-                callback: () => window.open('?menu=menu-load.js', "_self"),
+                callback: () => open('?menu=menu-load.js', "_self"),
                 sx: {color: 'green',bgcolor: '#c6ecc6'},
             },
             {
                 label: 'list menu on site',
-                callback: () => window.open('/save/', ""),
+                callback: () => open('/save/', ""),
                 sx: {color: 'braun',bgcolor: '#c6ecc6'},
             },
             {
                 label: 'add new menu on site',
-                callback: () => window.open(`/save/?url=https://${git_menu_raw}/menu-git.js`, ""),
+                callback: () => open(`/save/?url=https://${git_menu_raw}/menu-git.js`, ""),
                 sx: {color: '#ff66ff',bgcolor: '#c6ecc6'},
             },
             {
                 label: 'edit menu on git',
-                callback: () => window.open(git_menu_edit, ""),
+                callback: () => open(git_menu_edit, ""),
                 sx: {color: '#ff66ff',bgcolor: '#c6ecc6'},
             },            
         ],

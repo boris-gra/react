@@ -90,7 +90,7 @@ export function menuItemsData(newGreed)  {
             },
             {
                 label: 'menu second',
-                callback: () => window.open('?menu=menu-second.js', "_self"),
+                callback: () => open('?menu=menu-second.js', "_self"),
                 sx: {color: '#FF0000',bgcolor: '#c6ecc6'},
             },
             {
@@ -99,27 +99,27 @@ export function menuItemsData(newGreed)  {
                 items: [
                     {
                         label: 'list menu on site',
-                        callback: () => window.open('/save/', ""),
+                        callback: () => open('/save/', ""),
                         sx: {color: 'braun', bgcolor: '#c6ecc6'},
                     },
                     {
                         label: 'add new menu on site from git',
-                        callback: () => window.open(`/save/?url=https://${git_menu_raw}/menu-git.js`, ""),
+                        callback: () => open(`/save/?url=https://${git_menu_raw}/menu-git.js`, ""),
                         sx: {color: '#e600e6', bgcolor: '#c6ecc6'},
                     },
                     {
                         label: 'edit menu on git',
-                        callback: () => window.open(git_menu_edit, ""),
+                        callback: () => open(git_menu_edit, ""),
                         sx: {color: '#e600e6', bgcolor: '#c6ecc6'},
                     },
                     {
                         label: 'menu on Google',
-                        callback: () => window.open(google_menu, ""),
+                        callback: () => open(google_menu, ""),
                         sx: {color: '#b38600', bgcolor: '#c6ecc6'},
                     },
                     {
                         label: 'add new menu on site from Google',
-                        callback: () => window.open('/save/?url=https://storage.googleapis.com/public-menu/menu-gra.js', ""),
+                        callback: () => open('/save/?url=https://storage.googleapis.com/public-menu/menu-gra.js', ""),
                         sx: {color: '#b38600', bgcolor: '#c6ecc6'},
                     },
                 ]
