@@ -3,7 +3,7 @@ export function menuItemsData(newGreed)  {
     const baseUrl = 'https://query-gra-hyx2izic7a-uc.a.run.app'
     const baseUrlQuery = 'https://query-gra-hyx2izic7a-uc.a.run.app'
     const baseUrlDSV = 'https://dsv-hyx2izic7a-uc.a.run.app'
-    const host = window.location.origin
+    // const host = window.location.origin
     const git_menu_edit = 'https://github.com/borisgra/cors/edit/main/menu-git.js'
     const git_menu_raw = 'raw.githubusercontent.com/borisgra/cors/refs/heads/main'
     const google_menu = 'https://console.cloud.google.com/storage/browser/public-menu'
@@ -90,7 +90,7 @@ export function menuItemsData(newGreed)  {
             },
             {
                 label: 'menu second',
-                callback: () => window.open(`${window.location.origin}?menu=menu-second.js`, "_self"),
+                callback: () => window.open('?menu=menu-second.js', "_self"),
                 sx: {color: '#FF0000',bgcolor: '#c6ecc6'},
             },
             {
@@ -99,12 +99,12 @@ export function menuItemsData(newGreed)  {
                 items: [
                     {
                         label: 'list menu on site',
-                        callback: () => window.open(`${host}/save/`, ""),
+                        callback: () => window.open('/save/', ""),
                         sx: {color: 'braun', bgcolor: '#c6ecc6'},
                     },
                     {
                         label: 'add new menu on site from git',
-                        callback: () => window.open(`${host}/save/?url=https://${git_menu_raw}/menu-git.js`, ""),
+                        callback: () => window.open(`/save/?url=https://${git_menu_raw}/menu-git.js`, ""),
                         sx: {color: '#e600e6', bgcolor: '#c6ecc6'},
                     },
                     {
@@ -119,7 +119,7 @@ export function menuItemsData(newGreed)  {
                     },
                     {
                         label: 'add new menu on site from Google',
-                        callback: () => window.open(`${host}/save/?url=https://storage.googleapis.com/public-menu/menu-gra.js`, ""),
+                        callback: () => window.open('/save/?url=https://storage.googleapis.com/public-menu/menu-gra.js', ""),
                         sx: {color: '#b38600', bgcolor: '#c6ecc6'},
                     },
                 ]
