@@ -1,9 +1,10 @@
 #  https://github.com/GoogleCloudPlatform/cloud-run-samples/tree/main/multi-container/hello-nginx-sample
-# gcloud run services replace run-multy.yaml
+# gcloud run services replace cloudrun-multy.yaml
+# gcloud run services add-iam-policy-binding greed-m --member="allUsers" --role="roles/run.invoker"
 apiVersion: serving.knative.dev/v1
 kind: Service
 metadata:
-  name: greed-query
+  name: greed-m
   labels:
     cloud.googleapis.com/location: us-central1
   annotations:
@@ -16,6 +17,7 @@ spec:
         run.googleapis.com/startupProbeType: Default
       annotations:
         autoscaling.knative.dev/maxScale: '5'
+        autoscaling.knative.dev/minScale: '0'
         run.googleapis.com/client-name: cloud-console
         run.googleapis.com/startup-cpu-boost: 'true'
         run.googleapis.com/container-dependencies: '{"query":["greed"]}'

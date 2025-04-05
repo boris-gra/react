@@ -1,6 +1,5 @@
 export function menuItemsData(newGreed)  {
     const defColor = {color: '#0033cc',bgcolor: '#c6ecc6'}
-    const baseUrl = 'https://query-gra-hyx2izic7a-uc.a.run.app'
     const baseUrlQuery = 'https://query-gra-hyx2izic7a-uc.a.run.app'
     const baseUrlDSV = 'https://dsv-hyx2izic7a-uc.a.run.app'
     // const host = window.location.origin
@@ -17,12 +16,12 @@ export function menuItemsData(newGreed)  {
             },
             {
                 label: 'Clients query',
-                callback: (_, item) => newGreed("https://query-gra-hyx2izic7a-uc.a.run.app/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'", item.label),
+                callback: (_, item) => newGreed(`${baseUrlQuery}/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'`, item.label),
                 sx: defColor
             },
             {
                 label: 'Clients dsv',
-                callback: (_, item) => newGreed(`${baseUrlDSV}/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'`, item.label),
+                callback: (_, item) => newGreed(`${baseUrlQuery}/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'`, item.label),
                 sx: defColor
             },
             {
@@ -101,6 +100,11 @@ export function menuItemsData(newGreed)  {
                         label: 'list menu on site',
                         callback: () => open('/save/', ""),
                         sx: {color: 'braun', bgcolor: '#c6ecc6'},
+                    },
+                    {
+                        label: 'Look menu on site',
+                        callback: () => open('/menus/menu-git.js', ""),
+                        sx: {color: 'braun',bgcolor: '#c6ecc6'},
                     },
                     {
                         label: 'add new menu on site from git',
