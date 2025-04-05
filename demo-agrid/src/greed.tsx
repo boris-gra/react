@@ -222,6 +222,7 @@ export const App = () => {
   }
 
   function newGreed(url: string, title: string) {
+    console.log(`newGreed=${url}`)
     const queryParams = new URLSearchParams(window.location.search);
     const history = queryParams.get('history') ?? queryParams.get('hist') ?? queryParams.get('h')
     if (history === 'y' || history === 'yes')
