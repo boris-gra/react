@@ -6,7 +6,8 @@ RUN apk add --no-cache \
     python3 \
     py3-requests \
     py3-flask \
-	bash
+	bash \
+#    py3-flask-cors\
 #    py3-pip \
 
 ENV TINI_VERSION v0.18.0

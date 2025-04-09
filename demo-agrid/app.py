@@ -1,9 +1,11 @@
 import os
 from flask import Flask
 from flask import request
+from flask import Response
 import requests
+# from flask_cors import CORS
+# import urllib.parse # urllib.parse.quote_plus(url)
 from datetime import datetime
-# from urllib.parse import urlparse
 # https://stackoverflow.com/questions/3207219/how-do-i-list-all-files-of-a-directory
 from os import listdir
 from os.path import isfile, join
@@ -13,6 +15,9 @@ import subprocess
 #  https://drive.usercontent.google.com/download?id=1Jick0kJZEodu9wLcI4Qm60RfS4IpJCGA&export=download&authuser=0&confirm=t&uuid=99377f78-2518-4d86-a2ee-6194068030b1&at=AEz70l4UYvkw6WJSHrWnnYwIQ21c%3A1742373907581
 
 app = Flask(__name__)
+# https://sky.pro/wiki/python/razreshenie-cors-vo-flask-dlya-zaprosov-cherez-j-query/
+# http://localhost:8080/static/menus/menu-load.js
+# CORS(app)
 
 title = '''
     <head>
@@ -27,6 +32,19 @@ parameters = 'Parameters: ?url= &name= ?com= &pass= '
 def hello():
     return '{} Flask Ok!  {} <br><br>' \
         .format(title,datetime.now())
+
+@app.route('/cors/', defaults={'url': None})
+@app.route('/cors/<url>')
+def cors(url):
+    if url is not None:
+        url_repl = str(url).replace('^','/')
+        print('url_repl='+url_repl)
+        result = requests.get(url_repl)
+        if result.status_code == 200:
+            return Response(result.text, mimetype='text/javascript')
+        else:
+            return str(result.status_code)
+    return ''
 
 @app.route('/save', methods=['GET', 'POST'])
 def load():
