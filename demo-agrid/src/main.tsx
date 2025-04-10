@@ -3,6 +3,7 @@ import {createRoot} from "react-dom/client";
 import React, {StrictMode} from "react";
 import {BrowserRouter, Route, Routes} from "react-router-dom";
 import {Greed} from "./greed";
+import {MenuMy} from "./suplements";
 
 // if (process.env["NODE_ENV"] === 'production')
 //     console.log = () => {}  // block all console.log
@@ -27,6 +28,7 @@ function App() {
             <div style={{width: "100%", height: "100%"}}>
                 <Routes>
                     <Route path="/" element={<Greed />} />
+                    <Route path="/menu" element={<MenuMy />} />
                 </Routes>
             </div>
         </>

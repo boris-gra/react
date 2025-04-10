@@ -16,6 +16,7 @@ export async function returnJSON(uri: URL) {
     }
 }
 
+
 export function Image_help() {
     return <img
         alt={"Help"}
@@ -104,3 +105,20 @@ function saveFile(url, filename) {
 //     const json = await response.json();
 //     jsonf(json);
 // }
+
+export async function MenuMy() {
+    return 'MenuMy'
+}
+
+// https://www.sitepoint.com/delay-sleep-pause-wait/
+// https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch https://doka.guide/js/fetch/
+// https://learn.javascript.ru/fetch#zagolovki-zaprosa
+async function getMenu(url) {
+    let rez = 'MenuMy'
+    // let url = 'https://raw.githubusercontent.com/borisgra/cors/refs/heads/main/menu-git.js'
+    await fetch(url)
+        .then(response => response.text())
+        .then(result => rez = result)
+    // console.log(rez);
+    return rez
+}
