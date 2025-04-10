@@ -19,7 +19,8 @@
     "@emotion/styled": "^11.14.0",
     "@mui/icons-material": "^6.4.4",
     "@mui/material": "^6.4.4",
-    "date-fns": "^4.1.0"
+    "date-fns": "^4.1.0",
+    "react-router-dom": "^7.5.0"
   }
 }
 

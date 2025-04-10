@@ -28,7 +28,7 @@ let title
 let menuItems = (_: (url: string, title: string) => void) => {return null};
 let gridApi
 
-export const App = () => {
+export const Greed = () => {
   let prevKeyDown: string
   const [rowData, setRowData] = useState<{}[]>(null);
   const [colDefs, setColDefs] = useState<{}[]>(null);
@@ -42,8 +42,9 @@ export const App = () => {
             // ?? "https://comps-hyx2izic7a-uc.a.run.app/static/menus/menu-load.js"
             // ?? "http://127.0.0.1:8080/static/menus/menu-load.js"
             ?? `${window.location.origin}/menu-load.js`
-        if (version.includes('flask') && (queryParams.get('cors') ?? 'y') === 'y')
-            menuUrl = `${window.location.origin}/cors/${menuUrl.replace(/\//gi,'^')}`
+        if (version.includes('flask') && (queryParams.get('cors') ?? 'y') === 'y'
+            && (menuUrl.indexOf('http') >= 0))
+            menuUrl = `${window.location.origin}/cors/${menuUrl.replace(/\//gi, '^')}`
         if (menuUrl.indexOf('http') < 0)
             menuUrl = `${window.location.origin}/menus/${menuUrl}`
         console.log('menuUrl='+menuUrl)

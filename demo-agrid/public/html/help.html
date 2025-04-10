@@ -13,11 +13,11 @@
      title - title tab in browser
      history or hist or h - use browser tab history (use y or yes)
      menu - load personal menu (url ("http...") or name ("text" saved by site/save/.... - only flask version)).
-    Exampl: <a href="../menu-load.js">menu-load.js</a>
+    Exampl menu: <a href="../menu-load.js">menu-load.js</a>
     flask:
     site/save?url=http...&name=my-menu  - save menu from url by name on this site
-     url - link to menu
-     name - name menu on this site (if name omitted then name from url)
+     url - link to menu for saving
+     name - name menu saved on this site (if name omitted then name from url)
      com - command bush ( example: site/flask/?com=ls -all
      pass - password (need for all command, except: ls, cd)
      cors - shadow CORS for menu parametr (default = y)
@@ -32,11 +32,12 @@
     Ctrl+c - copy marked row in memory in text (then paste by Ctrl+v)
     Alt+c - copy marked row in memory in json (then paste by Ctrl+v)
 
-    docker (if flask):
-    image - borisgra/greed
+    docker image - borisgra/greed:latest  - without flask
+                   borisgra/greed:nginx...  - without flask
+                   borisgra/greed:nginx-flask...  - with flask
     /usr/share/nginx/html - root site
-    /usr/share/nginx/html/menus - save menus folder
-    env var PASS - for pass flask com
+    /usr/share/nginx/html/menus - save menus folder (if flask)
+    env var PASS - password for com parameter
 </pre>
 
 </body>
