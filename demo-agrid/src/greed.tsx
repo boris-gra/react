@@ -38,15 +38,12 @@ export const Greed = () => {
         console.log("useEffect")
         // https://karoldabrowski.com/blog/getting-parameters-from-url-in-a-react-application/
         const urlDefault = "https://www.ag-grid.com/example-assets/olympic-winners.json"
-        let menuUrl = queryParams.get('menu')
-            // ?? "https://comps-hyx2izic7a-uc.a.run.app/static/menus/menu-load.js"
-            // ?? "http://127.0.0.1:8080/static/menus/menu-load.js"
-            ?? `${window.location.origin}/menu-load.js`
+        let menuUrl = queryParams.get('menu') ?? '/menu-load.js'
         if (version.includes('flask') && (queryParams.get('cors') ?? 'y') === 'y'
-            && (menuUrl.indexOf('http') >= 0))
+            && (menuUrl.startsWith('http')))
             menuUrl = `${window.location.origin}/cors/${menuUrl.replace(/\//gi, '^')}`
-        if (menuUrl.indexOf('http') < 0)
-            menuUrl = `${window.location.origin}/menus/${menuUrl}`
+        if (menuUrl[0] != '/' && ! menuUrl.startsWith('http'))
+            menuUrl = `/menus/${menuUrl}`
         console.log('menuUrl='+menuUrl)
         setShowRemark(`Trying load menu ${menuUrl.substring(0,10)} ...`)
         import(menuUrl) // dynamic import
