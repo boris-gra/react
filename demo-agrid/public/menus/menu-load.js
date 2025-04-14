@@ -3,9 +3,10 @@ export function menuItemsData(newGreed)  {
     const baseUrlQuery = 'https://query-gra-hyx2izic7a-uc.a.run.app'
     const baseUrlDSV = 'https://dsv-hyx2izic7a-uc.a.run.app'
     // const host = window.location.origin
-    const git_menu_edit = 'https://github.com/borisgra/cors/edit/main/menu-git.js'
-    const git_menu_raw = 'raw.githubusercontent.com/borisgra/cors/refs/heads/main'
-    const google_menu = 'https://console.cloud.google.com/storage/browser/public-menu'
+    const git_menu_edit = 'https://github.com/borisgra/menus'
+    const git_page_menus = 'https://borisgra.github.io/menus'
+    const git_menu_raw = 'raw.githubusercontent.com/borisgra/menus/refs/heads/main'  // Depricated !
+    const google_menu = 'https://storage.googleapis.com/public-menu'
     return  {
         label: 'menu',
         items: [
@@ -23,39 +24,6 @@ export function menuItemsData(newGreed)  {
                 label: 'Clients dsv',
                 callback: (_, item) => newGreed(`${baseUrlQuery}/bd/supabase/jsonPG/public.v_persons/ and status <> 'client'`, item.label),
                 sx: defColor
-            },
-            {
-                label: 'Soundproofing)',
-                sx: defColor,
-                delay: 300,
-                items: [
-                    {
-                        label: 'Today (query)',
-                        callback: (_, item) => newGreed(`${baseUrlQuery}/bd/daas_nma/jsonPG/v_history/ and  date(write_date)=current_date  order by id desc`, item.label),
-                        sx: defColor
-                    },
-                    {
-                        label: 'Month (query)',
-                        callback: (_, item) => newGreed(`${baseUrlQuery}/bd/daas_nma/jsonPG/v_history/ and  date(write_date)>=cast(TO_CHAR(NOW(), 'yyyy-mm-01')as date) order by id desc`, item.label),
-                        sx: defColor
-                    },
-                    {
-                        label: 'Month (dsv)',
-                        callback: (_, item) => newGreed(`${baseUrlDSV}/bd/daas_nma/jsonPG/v_history/ and  date(write_date)>=cast(TO_CHAR(NOW(), 'yyyy-mm-01')as date) order by id desc`, item.label),
-                        sx: defColor
-                    },
-                    {
-                        label: 'Today  (dsv)',
-                        callback: (_, item) => newGreed(`${baseUrlDSV}/bd/daas_nma/jsonPG/v_history/ and  date(write_date)=current_date  order by id desc`, item.label),
-                        sx: defColor
-                    },
-                    {
-                        label: 'Year (working)',
-                        callback: (_, item) => newGreed(`${baseUrl}/bd/daas_nma/jsonPG/v_users_working/   and  date(date_last)>=cast(TO_CHAR(NOW(), 'yyyy-01-01') as date) order by tests_count desc `, item.label),
-                        sx: defColor,
-                        disabled: false,
-                    },
-                ],
             },
             {
                 label: 'Jsonplaceholder)', // https://jsonplaceholder.typicode.com/
@@ -97,6 +65,39 @@ export function menuItemsData(newGreed)  {
             },
 
             {
+                label: 'Soundproofing)',
+                sx: defColor,
+                delay: 300,
+                items: [
+                    {
+                        label: 'Today (query)',
+                        callback: (_, item) => newGreed(`${baseUrlQuery}/bd/daas_nma/jsonPG/v_history/ and  date(write_date)=current_date  order by id desc`, item.label),
+                        sx: defColor
+                    },
+                    {
+                        label: 'Month (query)',
+                        callback: (_, item) => newGreed(`${baseUrlQuery}/bd/daas_nma/jsonPG/v_history/ and  date(write_date)>=cast(TO_CHAR(NOW(), 'yyyy-mm-01')as date) order by id desc`, item.label),
+                        sx: defColor
+                    },
+                    {
+                        label: 'Month (dsv)',
+                        callback: (_, item) => newGreed(`${baseUrlDSV}/bd/daas_nma/jsonPG/v_history/ and  date(write_date)>=cast(TO_CHAR(NOW(), 'yyyy-mm-01')as date) order by id desc`, item.label),
+                        sx: defColor
+                    },
+                    {
+                        label: 'Today  (dsv)',
+                        callback: (_, item) => newGreed(`${baseUrlDSV}/bd/daas_nma/jsonPG/v_history/ and  date(write_date)=current_date  order by id desc`, item.label),
+                        sx: defColor
+                    },
+                    {
+                        label: 'Year (working)',
+                        callback: (_, item) => newGreed(`${baseUrl}/bd/daas_nma/jsonPG/v_users_working/   and  date(date_last)>=cast(TO_CHAR(NOW(), 'yyyy-01-01') as date) order by tests_count desc `, item.label),
+                        sx: defColor,
+                        disabled: false,
+                    },
+                ],
+            },
+            {
                 label: 'Bigquery Google',
                 sx: defColor,
                 items: [
@@ -127,8 +128,18 @@ export function menuItemsData(newGreed)  {
                 ],
             },
             {
-                label: 'menu second',
+                label: 'menu second (local)',
                 callback: () => open('?menu=menu-second.js', "_self"),
+                sx: {color: '#FF0000',bgcolor: '#c6ecc6'},
+            },
+            {
+                label: `menu-host from github`,
+                callback: () => open(`?menu=${git_page_menus}/menu-host.js`, "_self"),
+                sx: {color: '#FF0000',bgcolor: '#c6ecc6'},
+            },
+            {
+                label: `menu-gra1 from Google Bucket`,
+                callback: () => open(`?menu=${google_menu}/menu-gra1.js`, "_self"),
                 sx: {color: '#FF0000',bgcolor: '#c6ecc6'},
             },
             {
@@ -136,18 +147,18 @@ export function menuItemsData(newGreed)  {
                 sx: defColor,
                 items: [
                     {
-                        label: 'list menu on site',
+                        label: 'list menu on site (flask)',
                         callback: () => open('/save/', ""),
                         sx: {color: 'braun', bgcolor: '#c6ecc6'},
                     },
                     {
                         label: 'Look menu on site',
-                        callback: () => open('/menus/menu-git.js', ""),
+                        callback: () => open('/menus/menu-host.js', ""),
                         sx: {color: 'braun',bgcolor: '#c6ecc6'},
                     },
                     {
-                        label: 'add new menu on site from git',
-                        callback: () => open(`/save/?url=https://${git_menu_raw}/menu-git.js`, ""),
+                        label: 'add new menu on site from git RAW (flask)',
+                        callback: () => open(`/save/?url=https://${git_menu_raw}/menu-host.js`, ""),
                         sx: {color: '#e600e6', bgcolor: '#c6ecc6'},
                     },
                     {
@@ -161,8 +172,8 @@ export function menuItemsData(newGreed)  {
                         sx: {color: '#b38600', bgcolor: '#c6ecc6'},
                     },
                     {
-                        label: 'add new menu on site from Google',
-                        callback: () => open('/save/?url=https://storage.googleapis.com/public-menu/menu-gra.js', ""),
+                        label: 'add new menu on site from Google (flask)',
+                        callback: () => open(`/save/?url=${google_menu}/menu-gra1.js`, ""),
                         sx: {color: '#b38600', bgcolor: '#c6ecc6'},
                     },
                 ]
