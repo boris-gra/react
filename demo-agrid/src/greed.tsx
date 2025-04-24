@@ -106,7 +106,6 @@ export const Greed = () => {
     },
     onGridReady: params => {
       gridApi = params.api
-      // refresh(urlJson, title);
       } ,
     onCellDoubleClicked: event => window.navigator.clipboard.writeText(event.data[event.colDef.field]),
     onCellKeyDown: event => {
@@ -140,7 +139,7 @@ export const Greed = () => {
         setTimeout(() => setShowRemark(""), 1000)
       }
       if (keyDown == "F9")
-        refresh(urlJson);
+        refresh(queryParams.get('url') ?? '',queryParams.get('title') ?? '')
       prevKeyDown = keyDown
     },
   };
@@ -167,7 +166,7 @@ export const Greed = () => {
             srs="img/refresh.png"
             title={"refresh"}
             height={height}
-            onClick={() => newGreed("","")}
+            onClick={() => refresh(queryParams.get('url') ?? '',queryParams.get('title') ?? '')}
         />
       </div>
 
@@ -225,8 +224,13 @@ export const Greed = () => {
     console.log(`newGreed=${url}`)
     const queryParams = new URLSearchParams(window.location.search);
     const history = queryParams.get('history') ?? queryParams.get('hist') ?? queryParams.get('h')
-    if (history === 'y' || history === 'yes')
-      window.open(`${window.location.origin}?url=${url}&title=${title}&h=y`, "_self");
+    const menu = queryParams.get('menu')
+      if (history === 'y' || history === 'yes') {
+          if (menu != null)
+              window.open(`${window.location.origin}?url=${url}&title=${title}&h=y&menu=${menu}`, "_self");
+          else
+              window.open(`${window.location.origin}?url=${url}&title=${title}&h=y`, "_self");
+      }
     else {
       gridApi.paginationGoToFirstPage()
       gridApi.setFilterModel(null)
