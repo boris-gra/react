@@ -6,21 +6,21 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@types/react": "^19.1.15",
-    "@types/react-dom": "^19.1.9",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
     "vite": "7.1.5",
-    "ag-grid-community": "^34.2.0",
-    "ag-grid-react": "^34.2.0",
-    "react": "^19.1.1",
-    "react-dom": "^19.1.1",
-    "@types/node": "^24.5.2",
+    "ag-grid-community": "^34.3.1",
+    "ag-grid-react": "^34.3.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "@types/node": "^24.10.0",
     "mui-nested-menu": "^4.0.1",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
-    "@mui/icons-material": "^7.3.2",
-    "@mui/material": "^7.3.2",
+    "@mui/icons-material": "^6.5.0",
+    "@mui/material": "^6.5.0",
     "date-fns": "^4.1.0",
-    "react-router-dom": "^7.9.3"
+    "react-router-dom": "^7.9.5"
   }
 }
 
