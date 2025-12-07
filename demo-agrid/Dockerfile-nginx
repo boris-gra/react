@@ -43,3 +43,5 @@ EXPOSE 3000
 CMD ["nginx", "-g", "daemon off;"]
 
 #--no-cache  --progress=plain
+# sudo docker run borisgra/greed:nginx -p 3000:3000
+
