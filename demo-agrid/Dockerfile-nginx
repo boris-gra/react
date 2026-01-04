@@ -12,8 +12,8 @@ WORKDIR /app
 
 COPY package*.json ./
 
-#RUN npm install
-RUN npm install --legacy-peer-deps
+RUN npm install
+#RUN npm install --legacy-peer-deps
 
 COPY . .
 
@@ -33,6 +33,8 @@ RUN npm run build
 # Use Nginx as the production server
 FROM nginx:stable-alpine
 
+#RUN apk add bash
+
 # Copy the built React app to Nginx's web server directory
 COPY --from=build /app/dist /usr/share/nginx/html
 
@@ -44,4 +46,10 @@ CMD ["nginx", "-g", "daemon off;"]
 
 #--no-cache  --progress=plain
 # sudo docker run borisgra/greed:nginx -p 3000:3000
+
+#  sudo docker compose -f compose-query.yaml --env-file .env_query exec -it -u root loadmenu  apk add bash
+#  sudo docker compose -f compose-query.yaml --env-file .env_query exec -it -u root loadmenu  bash
+# vi /etc/nginx/conf.d/nginx-default.conf
+# nginx -t  # test nginx config
+# sudo systemctl reload nginx # nginx reload
 

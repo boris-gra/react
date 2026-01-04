@@ -147,7 +147,7 @@ export const Greed = () => {
   return (
     <div style={{width: "100%", height: "96%"}}>
       <a className="Version right">{version}</a>
-      <p id="caption">{showCaption}</p>
+      <p id="caption" className="right">{showCaption}</p>
       <p className="Try">{showRemark}</p>
       <div className="bar" >
         <NestedDropdownImg

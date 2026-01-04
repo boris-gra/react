@@ -5,6 +5,7 @@
     <scripts>
       <script value="build" />
     </scripts>
+    <arguments value="--legacy-peer-deps" />
     <node-interpreter value="project" />
     <envs>
       <env name="TEST3" value="22222222222" />

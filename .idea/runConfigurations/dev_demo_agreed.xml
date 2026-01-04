@@ -5,6 +5,7 @@
     <scripts>
       <script value="dev" />
     </scripts>
+    <arguments value="--legacy-peer-deps" />
     <node-interpreter value="project" />
     <envs>
       <env name="REACT_ENV_SOME_KEY" value="22222222222" />

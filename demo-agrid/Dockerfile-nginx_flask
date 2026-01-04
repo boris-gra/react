@@ -12,8 +12,8 @@ WORKDIR /app
 
 COPY package*.json ./
 
-#RUN npm instal
-RUN npm install --legacy-peer-deps
+RUN npm instal
+#RUN npm install --legacy-peer-deps
 
 COPY . .
 
@@ -56,3 +56,10 @@ ENTRYPOINT ["bash",  "./start.sh"]
 #ENTRYPOINT ["/tini", "--", "./start.sh"]
 
 #--no-cache  --progress=plain
+
+
+#  sudo docker compose -f compose-query.yaml --env-file .env_query exec -it -u root loadmenu  apk add bash
+#  sudo docker compose -f compose-query.yaml --env-file .env_query exec -it -u root loadmenu  bash
+# vi /etc/nginx/conf.d/nginx-default.conf
+# nginx -t  # test nginx config
+# sudo systemctl reload nginx # nginx reload
