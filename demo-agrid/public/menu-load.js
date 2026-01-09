@@ -6,7 +6,10 @@ export function menuItemsData(newGreed)  {
     const git_menu_edit = 'https://github.com/borisgra/menus'
     const git_page_menus = 'https://borisgra.github.io/menus'
     const git_menu_raw = 'raw.githubusercontent.com/borisgra/menus/refs/heads/main'  // Depricated !
-    const google_menu = 'https://storage.googleapis.com/public-menu'
+    //!! gcloud storage buckets add-iam-policy-binding gs://test-gra --member=allUsers --role=roles/storage.objectViewer
+    const google_menu = 'https://storage.googleapis.com/test-menu'
+    const google_menu_list = 'https://console.cloud.google.com/storage/browser/test-menu'
+
     return  {
         label: 'menu',
         items: [
@@ -168,7 +171,7 @@ export function menuItemsData(newGreed)  {
                     },
                     {
                         label: 'menu on Google',
-                        callback: () => open(google_menu, ""),
+                        callback: () => open(google_menu_list, ""),
                         sx: {color: '#b38600', bgcolor: '#c6ecc6'},
                     },
                     {
