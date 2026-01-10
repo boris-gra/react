@@ -1,0 +1,55 @@
+#https://dev-mus.medium.com/how-to-deploy-a-vite-react-app-using-nginx-server-d7190a29d8cd
+FROM node:slim as build
+
+RUN apt-get update && apt-get install -y git
+
+ARG GIT="https://github.com/borisgra/react.git"
+ENV GIT=$GIT
+ARG BRANCH="node"
+ENV BRANCH=$BRANCH
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm install
+#RUN npm install --legacy-peer-deps
+
+COPY . .
+
+#https://stackoverflow.com/questions/35134713/disable-cache-for-specific-run-commands
+ADD "https://currentmillis.com/time/minutes-since-unix-epoch.php" skipcache
+RUN git clone --single-branch --branch $BRANCH $GIT /app-git
+
+WORKDIR /app-git
+RUN echo "export const verCount='$(git rev-list --first-parent --count HEAD)'"  > /app/src/version.tsx  && \
+    echo "export const verShort='$(git rev-parse --verify --short HEAD)'" >> /app/src/version.tsx && \
+    echo "export const currentDate='$(date '+%Y-%m-%d %H:%M')'" >> /app/src/version.tsx
+
+WORKDIR /app
+
+RUN npm run build
+
+# Use Nginx as the production server
+FROM nginx:stable-alpine
+
+RUN apk add --no-cache nodejs
+
+# Copy the built React app to Nginx's web server directory
+COPY --from=build /app/dist /usr/share/nginx/html
+
+COPY nginx-default-node.conf /etc/nginx/conf.d
+
+EXPOSE 3000
+
+CMD ["nginx", "-g", "daemon off;"]
+
+#--no-cache  --progress=plain
+# sudo docker run borisgra/greed:nginx -p 3000:3000
+
+#  sudo docker compose -f compose-query.yaml --env-file .env_query exec -it -u root loadmenu  apk add bash
+#  sudo docker compose -f compose-query.yaml --env-file .env_query exec -it -u root loadmenu  bash
+# vi /etc/nginx/conf.d/nginx-default.conf
+# nginx -t  # test nginx config
+# sudo systemctl reload nginx # nginx reload
+
