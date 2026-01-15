@@ -17,12 +17,8 @@
     right: 30px;
     width:300px;
 }
-#caption {
-    position: absolute;
+.caption {
     font-size: 15px;
-    text-align: center;
-    right: 330px;
-    width:700px;
 }
 .right {
     position: absolute;
