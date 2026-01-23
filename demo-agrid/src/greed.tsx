@@ -1,4 +1,5 @@
 import {AgGridReact} from "ag-grid-react";
+import {menuItemsData } from "../public/./menu-load"
 import {
   AllCommunityModule, ModuleRegistry,
   ColDef,
@@ -46,16 +47,22 @@ export const Greed = () => {
             menuUrl = `/menus/${menuUrl}`
         console.log('menuUrl='+menuUrl)
         setShowRemark(`Trying load menu ${menuUrl.substring(0,10)} ...`)
-        import(menuUrl) // dynamic import
-            .then((module) => {
-                menuItems = module.menuItemsData
-                getUrlTitle(urlDefault)
-                setShowRemark("")
-            })
-            .catch((error) => {
-                console.log(`Error= ${error}`)
-                setShowRemark("MENU:"+error)
-            });
+        if (process.env.NODE_ENV == "production")
+            import(menuUrl) // dynamic import
+                .then((module) => {
+                    menuItems = module.menuItemsData
+                    getUrlTitle(urlDefault)
+                    setShowRemark("")
+                })
+                .catch((error) => {
+                    console.log(`Error= ${error}`)
+                    setShowRemark("MENU:" + error)
+                });
+        else {
+            menuItems = menuItemsData // this 3 line for dev !!
+            getUrlTitle(urlDefault)
+            setShowRemark("")
+        }
     }, [])
 
   const defaultColDef: ColDef = {
