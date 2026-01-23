@@ -31,38 +31,22 @@ let gridApi
 
 export const Greed = () => {
   let prevKeyDown: string
+  // const urlDefault = "https://www.ag-grid.com/example-assets/olympic-winners.json"
   const [rowData, setRowData] = useState<{}[]>(null);
   const [colDefs, setColDefs] = useState<{}[]>(null);
   const [showRemark, setShowRemark] = useState<string>("");
   const [showCaption, setShowCaption] = useState<string>("");
+
     useEffect(() =>{
         console.log("useEffect")
         // https://karoldabrowski.com/blog/getting-parameters-from-url-in-a-react-application/
-        const urlDefault = "https://www.ag-grid.com/example-assets/olympic-winners.json"
         let menuUrl = queryParams.get('menu') ?? '/menu-load.js'
         if (version.includes('flask') && (queryParams.get('cors') ?? 'y') === 'y'
             && (menuUrl.startsWith('http')))
             menuUrl = `${window.location.origin}/cors/${menuUrl.replace(/\//gi, '^')}`
         if (menuUrl[0] != '/' && ! menuUrl.startsWith('http'))
             menuUrl = `/menus/${menuUrl}`
-        console.log('menuUrl='+menuUrl)
-        setShowRemark(`Trying load menu ${menuUrl.substring(0,10)} ...`)
-        if (process.env.NODE_ENV == "production")
-            import(menuUrl) // dynamic import
-                .then((module) => {
-                    menuItems = module.menuItemsData
-                    getUrlTitle(urlDefault)
-                    setShowRemark("")
-                })
-                .catch((error) => {
-                    console.log(`Error= ${error}`)
-                    setShowRemark("MENU:" + error)
-                });
-        else {
-            menuItems = menuItemsData // this 3 line for dev !!
-            getUrlTitle(urlDefault)
-            setShowRemark("")
-        }
+        load_menu(menuUrl)
     }, [])
 
   const defaultColDef: ColDef = {
@@ -246,7 +230,7 @@ export const Greed = () => {
     }
   }
 
-  function getUrlTitle(urlDefault: string) {
+  function getUrlTitle() {
       const title_uri = menuItems(newGreed).items
           .filter(row => row.items == undefined
               && row.callback.toString().indexOf('http') >= 0)
@@ -254,9 +238,30 @@ export const Greed = () => {
               return {title: row.label, uri: row.callback.toString().split('"')[1]}
           })[0]
       console.log(title_uri)
-      urlJson = queryParams.get('url') ?? title_uri.uri ?? urlDefault
+      urlJson = queryParams.get('url') ?? title_uri.uri
       title = queryParams.get('title') ?? title_uri.title ?? "Greed for json"
       refresh(urlJson, title);
   }
+
+    function load_menu(menuUrl: string) {
+        console.log('menuUrl='+menuUrl)
+        setShowRemark(`Trying load menu ${menuUrl.substring(0,10)} ...`)
+        if (process.env.NODE_ENV == "production")
+            import(menuUrl) // dynamic import
+                .then((module) => {
+                    menuItems = module.menuItemsData
+                    getUrlTitle()
+                    setShowRemark("")
+                })
+                .catch((error) => {
+                    console.log(`Error= ${error}`)
+                    setShowRemark("MENU:" + error)
+                });
+        else {
+            menuItems = menuItemsData // this 3 line for dev !!
+            getUrlTitle()
+            setShowRemark("")
+        }
+    }
 
 };
