@@ -1,9 +1,9 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="demo-agrid-flask-local" type="docker-deploy" factoryName="dockerfile" server-name="Docker">
+  <configuration default="false" name="demo-agrid-nginx-local" type="docker-deploy" factoryName="dockerfile" server-name="Docker">
     <deployment type="dockerfile">
       <settings>
-        <option name="imageTag" value="borisgra/greed:nginx-flask" />
-        <option name="containerName" value="demo-agrid-flask" />
+        <option name="imageTag" value="borisgra/greed:nginx" />
+        <option name="containerName" value="demo-agrid" />
         <option name="portBindings">
           <list>
             <DockerPortBindingImpl>
@@ -12,7 +12,7 @@
             </DockerPortBindingImpl>
           </list>
         </option>
-        <option name="sourceFilePath" value="demo-agrid/Dockerfile-local" />
+        <option name="sourceFilePath" value="demo-agrid/Dockerfile-nginx-local" />
       </settings>
     </deployment>
     <method v="2" />

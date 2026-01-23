@@ -245,7 +245,7 @@ export const Greed = () => {
 
     function load_menu(menuUrl: string) {
         console.log('menuUrl='+menuUrl)
-        setShowRemark(`Trying load menu ${menuUrl.substring(0,10)} ...`)
+        setShowRemark(`Trying  load menu ${menuUrl.substring(0,10)} ...`)
         if (process.env.NODE_ENV == "production")
             import(menuUrl) // dynamic import
                 .then((module) => {

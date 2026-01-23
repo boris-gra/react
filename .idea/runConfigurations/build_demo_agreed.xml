@@ -5,11 +5,11 @@
     <scripts>
       <script value="build" />
     </scripts>
-    <arguments value="--legacy-peer-deps" />
     <node-interpreter value="project" />
-    <envs>
-      <env name="TEST3" value="22222222222" />
-    </envs>
+    <envs />
+    <EXTENSION ID="com.intellij.javascript.debugger.execution.StartBrowserRunConfigurationExtension">
+      <browser with-js-debugger="true" />
+    </EXTENSION>
     <method v="2" />
   </configuration>
 </component>

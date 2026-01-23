@@ -6,9 +6,10 @@
       <script value="preview" />
     </scripts>
     <node-interpreter value="project" />
-    <envs>
-      <env name="TEST3" value="33333333333333" />
-    </envs>
+    <envs />
+    <EXTENSION ID="com.intellij.javascript.debugger.execution.StartBrowserRunConfigurationExtension">
+      <browser with-js-debugger="true" />
+    </EXTENSION>
     <method v="2" />
   </configuration>
 </component>
