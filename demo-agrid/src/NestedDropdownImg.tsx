@@ -1,32 +1,35 @@
 // https://github.com/webzep/mui-nested-menu
-import { ButtonProps } from '@mui/material/Button';
-import Menu, { MenuProps } from '@mui/material/Menu';
+import type { ButtonProps } from '@mui/material/Button';
+import Menu from '@mui/material/Menu';
+import type { MenuProps } from '@mui/material/Menu';
 import { forwardRef, useState } from 'react';
-import {MenuItemData ,nestedMenuItemsFromObject} from 'mui-nested-menu';
-// @ts-ignore
-import React from "react";
-import {Image_click, height} from "./suplements";
+import type { MouseEvent, ReactNode } from 'react';
+import { nestedMenuItemsFromObject } from 'mui-nested-menu';
+import type { MenuItemData } from 'mui-nested-menu';
+import { Image_click, height } from './suplements';
 
 interface NestedDropdownProps {
-    children?: React.ReactNode;
+    children?: ReactNode;
     menuItemsData?: MenuItemData;
-    onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
+    onClick?: (e: MouseEvent<HTMLElement>) => void;
     ButtonProps?: Partial<ButtonProps>;
     MenuProps?: Partial<MenuProps>;
 }
 
-export const NestedDropdownImg = forwardRef<HTMLDivElement | null, NestedDropdownProps>(function NestedDropdown(
+export const NestedDropdownImg = forwardRef<HTMLAnchorElement, NestedDropdownProps>(function NestedDropdown(
     props,
     ref
 ) {
-    const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null);
+    const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
     const open = Boolean(anchorEl);
 
-    const { menuItemsData: data, onClick, ButtonProps, MenuProps, ...rest } = props;
+    // ButtonProps оставлен в интерфейсе для совместимости с меню, но не используется:
+    // меню открывается по картинке, а не по кнопке MUI.
+    const { menuItemsData: data, onClick, ButtonProps: _ButtonProps, MenuProps, ...rest } = props;
 
-    const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const handleClick = (e: MouseEvent<HTMLImageElement>) => {
         setAnchorEl(e.currentTarget);
-        onClick && onClick(e);
+        onClick?.(e);
     };
     const handleClose = () => setAnchorEl(null);
 

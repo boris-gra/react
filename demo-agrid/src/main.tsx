@@ -1,6 +1,5 @@
 import {createRoot} from "react-dom/client";
-// @ts-ignore
-import React, {StrictMode} from "react";
+import {StrictMode} from "react";
 import {BrowserRouter, Route, Routes} from "react-router-dom";
 import {Greed} from "./greed";
 import {MenuMy} from "./suplements";
@@ -35,4 +34,3 @@ function App() {
     );
 
 }
-

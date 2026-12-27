@@ -1,21 +1,22 @@
-import {AgGridReact} from "ag-grid-react";
-import {menuItemsData } from "../public/./menu-load"
+import { AgGridReact } from "ag-grid-react";
+import type { ColDef, GridApi, GridOptions, RowSelectionOptions } from "ag-grid-community";
 import {
   AllCommunityModule, ModuleRegistry,
-  ColDef,
-  GridOptions,
-  RowSelectionOptions,
   // themeAlpine,
   themeBalham,
   // themeQuartz,
 } from "ag-grid-community";
-// @ts-ignore
-import React, {useState, useMemo, useEffect} from "react";
-import {returnJSON,  dateComparator,  Image_click, height, filterParams} from "./suplements";
-import {NestedDropdownImg} from "./NestedDropdownImg";
-import {currentDate, verCount, verShort} from "./version";
+import type { MenuItemData } from "mui-nested-menu";
+import { useEffect, useMemo, useState } from "react";
+import { menuItemsData } from "../public/menu-load";
+import { returnJSON, dateComparator, Image_click, height, filterParams } from "./suplements";
+import { NestedDropdownImg } from "./NestedDropdownImg";
+import { currentDate, verCount, verShort } from "./version";
 
 ModuleRegistry.registerModules([AllCommunityModule]);
+
+type GridRow = Record<string, unknown>;
+type NewGreed = (url: string, title: string) => void;
 
 // https://chromewebstore.google.com/search/CORS%20Unblock
 // "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe" --user-data-dir="f:\dir_session\css1" --disable-web-security --allow-file-access-from-files
@@ -24,16 +25,15 @@ ModuleRegistry.registerModules([AllCommunityModule]);
 // https://medium.com/@vincent.bocquet/dynamic-import-in-javascript-a-simple-guide-a808cff86458
 const version = `ver 0.1.${verCount} ${verShort} compile ${currentDate} start ${new Date().toISOString().substring(0, 16)}`
 const queryParams = new URLSearchParams(window.location.search);
-let urlJson
-let title
-let menuItems = (_: (url: string, title: string) => void) => {return null};
-let gridApi
+let urlJson = ""
+let menuItems: (newGreed: NewGreed) => MenuItemData = () => ({ label: "menu", items: [] });
+let gridApi: GridApi | undefined
 
 export const Greed = () => {
-  let prevKeyDown: string
+  let prevKeyDown: string | undefined
   // const urlDefault = "https://www.ag-grid.com/example-assets/olympic-winners.json"
-  const [rowData, setRowData] = useState<{}[]>(null);
-  const [colDefs, setColDefs] = useState<{}[]>(null);
+  const [rowData, setRowData] = useState<GridRow[] | null>(null);
+  const [colDefs, setColDefs] = useState<ColDef[] | null>(null);
   const [showRemark, setShowRemark] = useState<string>("");
   const [showCaption, setShowCaption] = useState<string>("");
 
@@ -44,9 +44,12 @@ export const Greed = () => {
         if (version.includes('flask') && (queryParams.get('cors') ?? 'y') === 'y'
             && (menuUrl.startsWith('http')))
             menuUrl = `${window.location.origin}/cors/${menuUrl.replace(/\//gi, '^')}`
-        if (menuUrl[0] != '/' && ! menuUrl.startsWith('http'))
+        if (menuUrl[0] !== '/' && ! menuUrl.startsWith('http'))
             menuUrl = `/menus/${menuUrl}`
         load_menu(menuUrl)
+        // load_menu читает queryParams и setters состояния; эффект намеренно
+        // запускается один раз при монтировании компонента.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
 
   const defaultColDef: ColDef = {
@@ -58,8 +61,7 @@ export const Greed = () => {
     suppressHeaderContextMenu: true,
   };
 
-  const rowSelection = useMemo
-      < RowSelectionOptions | "single" | "multiple" > (() => {
+  const rowSelection = useMemo<RowSelectionOptions | "single" | "multiple">(() => {
         return {
           mode: 'multiRow',
           checkboxes: true,
@@ -98,26 +100,34 @@ export const Greed = () => {
     onGridReady: params => {
       gridApi = params.api
       } ,
-    onCellDoubleClicked: event => window.navigator.clipboard.writeText(event.data[event.colDef.field]),
+    onCellDoubleClicked: event => {
+      const field = event.colDef.field;
+      if (field)
+        window.navigator.clipboard.writeText(event.data[field])
+    },
     onCellKeyDown: event => {
-      // @ts-ignore
-      let keyDown = event.event.key
+      const keyDown = (event.event as KeyboardEvent | null | undefined)?.key;
       console.log(`onCellKeyPress=${keyDown}`)
-      if (keyDown == "F2" ||
-          (keyDown == "F1") && prevKeyDown == "Control")
+      if (keyDown === "F2" ||
+          (keyDown === "F1") && prevKeyDown === "Control")
         window.open("html/help.html")
-      if ((keyDown == "c") && prevKeyDown == "Control") {
+      if ((keyDown === "c") && prevKeyDown === "Control") {
+        if (!gridApi) return;
+        const rows = gridApi.getSelectedRows();
+        const firstRow = rows[0];
+        if (!firstRow) return;
         setShowRemark("Trying to COPY text ...")
-        const fields = Object.keys(gridApi.getSelectedRows()[0])
+        const fields = Object.keys(firstRow)
         window.navigator.clipboard.writeText(
             fields.join(',') + '\n' +
-            gridApi.getSelectedRows().map(row => {
+            rows.map(row => {
               return fields.map(key => row[key]).join(',')
             }).join('\n')
         )
         setTimeout(() => setShowRemark(""), 1000) // https://builtin.com/software-engineering-perspectives/javascript-sleep
       }
-      if ((keyDown == "c") && prevKeyDown == "Alt") {
+      if ((keyDown === "c") && prevKeyDown === "Alt") {
+        if (!gridApi) return;
         setShowRemark("Trying to COPY json ...")
         window.navigator.clipboard.writeText(
             JSON.stringify(gridApi.getSelectedRows())
@@ -129,7 +139,7 @@ export const Greed = () => {
         )
         setTimeout(() => setShowRemark(""), 1000)
       }
-      if (keyDown == "F9")
+      if (keyDown === "F9")
         refresh(queryParams.get('url') ?? '',queryParams.get('title') ?? '')
       prevKeyDown = keyDown
     },
@@ -179,8 +189,12 @@ export const Greed = () => {
               urlJson = url
               setRowData(json)
               const jsonObject = json[0]
-              const colDef = Object.keys(jsonObject)
-                  .map(key => {
+              if (!jsonObject) {
+                setShowRemark("")
+                return
+              }
+              const colDef: ColDef[] = Object.keys(jsonObject)
+                  .map((key): ColDef => {
                     if (typeof (jsonObject[key]) === "number")
                       return {
                         field: key,
@@ -203,9 +217,10 @@ export const Greed = () => {
               console.log(colDef)
               setColDefs(colDef)
               setShowRemark("")
-              if (title != "") {
+              if (title !== "") {
                 setShowCaption(title)
-                document.getElementById("title").innerHTML = title
+                const titleElement = document.getElementById("title")
+                if (titleElement) titleElement.innerHTML = title
               }
             }
         )
@@ -217,36 +232,40 @@ export const Greed = () => {
     const history = queryParams.get('history') ?? queryParams.get('hist') ?? queryParams.get('h')
     const menu = queryParams.get('menu')
       if (history === 'y' || history === 'yes') {
-          if (menu != null)
+          if (menu !== null)
               window.open(`${window.location.origin}?url=${url}&title=${title}&h=y&menu=${menu}`, "_self");
           else
               window.open(`${window.location.origin}?url=${url}&title=${title}&h=y`, "_self");
       }
     else {
-      gridApi.paginationGoToFirstPage()
-      gridApi.setFilterModel(null)
-      gridApi.applyColumnState({defaultState: {sort: null},}) // reset sort for a similar column
+      gridApi?.paginationGoToFirstPage()
+      gridApi?.setFilterModel(null)
+      gridApi?.applyColumnState({defaultState: {sort: null},}) // reset sort for a similar column
       refresh(url, title)
     }
   }
 
   function getUrlTitle() {
-      const title_uri = menuItems(newGreed).items
-          .filter(row => row.items == undefined
-              && row.callback.toString().indexOf('http') >= 0)
+      const menu = menuItems(newGreed);
+      const title_uri = (menu.items ?? [])
+          .filter(row => row.items === undefined
+              && (row.callback?.toString().includes('http') ?? false))
           .map(row => {
-              return {title: row.label, uri: row.callback.toString().split('"')[1]}
+              return {
+                title: row.label ?? '',
+                uri: row.callback?.toString().split('"')[1] ?? '',
+              }
           })[0]
       console.log(title_uri)
-      urlJson = queryParams.get('url') ?? title_uri.uri
-      title = queryParams.get('title') ?? title_uri.title ?? "Greed for json"
+      urlJson = queryParams.get('url') ?? title_uri?.uri ?? ""
+      const title = queryParams.get('title') ?? title_uri?.title ?? "Greed for json"
       refresh(urlJson, title);
   }
 
     function load_menu(menuUrl: string) {
         console.log('menuUrl='+menuUrl)
         setShowRemark(`Trying  load menu ${menuUrl.substring(0,10)} ...`)
-        if (process.env.NODE_ENV == "production")
+        if (process.env.NODE_ENV === "production")
             import(menuUrl) // dynamic import
                 .then((module) => {
                     menuItems = module.menuItemsData

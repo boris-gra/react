@@ -1,6 +1,5 @@
-import {parse, compareAsc} from 'date-fns' // , format
-// @ts-ignore
-import React from "react";
+import { parse, compareAsc } from 'date-fns'; // , format
+import type { MouseEvent } from 'react';
 
 export const height = 25
 
@@ -29,7 +28,7 @@ export function Image_click(props: {
     srs: string,
     title: string,
     height: number,
-    onClick: (e: React.MouseEvent<HTMLButtonElement>) => void
+    onClick: (e: MouseEvent<HTMLImageElement>) => void
 }) {
     return <img
         alt={props.title}
@@ -45,18 +44,18 @@ export function filterParams(filterLocalDateAtMidnight: Date, cellValue: string)
     return compareAsc(dateOnly, filterLocalDateAtMidnight)
 }
 
-function strToDate(cellValue: string) {
+function strToDate(cellValue: string | undefined) {
     if (cellValue === '' || cellValue === undefined) return new Date()
     let dateFormat:string
-    if (cellValue.indexOf(".") == 2 && cellValue.length == 10)
+    if (cellValue.indexOf(".") === 2 && cellValue.length === 10)
         dateFormat = "dd.MM.yyyy"
-    else if (cellValue.indexOf("/") == 2 && cellValue.length == 10)
+    else if (cellValue.indexOf("/") === 2 && cellValue.length === 10)
         dateFormat = "dd/MM/yyyy"
-    else if (cellValue.indexOf("-") == 2 && cellValue.length == 10)
+    else if (cellValue.indexOf("-") === 2 && cellValue.length === 10)
         dateFormat = "dd-MM-yyyy"
-    else if (cellValue.indexOf("/") == 4 && cellValue.length > 18)
+    else if (cellValue.indexOf("/") === 4 && cellValue.length > 18)
         dateFormat = "yyyy/MM/dd'T'HH:mm:ss"
-    else if (cellValue.indexOf(".") == 4 && cellValue.length > 18)
+    else if (cellValue.indexOf(".") === 4 && cellValue.length > 18)
         dateFormat = "yyyy.MM.dd'T'HH:mm:ss"
     else dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
     if (cellValue.length > 19) cellValue = cellValue.substring(0, 10) // delete all after second
@@ -68,7 +67,7 @@ export function dateComparator(date1: string, date2: string) {
 }
 // https://muhimasri.com/blogs/how-to-save-files-in-javascript/
 // https://storage.googleapis.com/public-gra/menus/menu-gra.js
-export async function downloadFile(url, filename) {
+export async function downloadFile(url: string, filename: string) {
     try {
         console.log(`downloadFile ${url}`)
         const response = await fetch(url, {
@@ -89,7 +88,7 @@ export async function downloadFile(url, filename) {
     }
 }
 
-function saveFile(url, filename) {
+function saveFile(url: string, filename: string) {
     console.log(`saveFile ${url}`)
     const a = document.createElement("a");
     a.href = url;
@@ -108,17 +107,4 @@ function saveFile(url, filename) {
 
 export async function MenuMy() {
     return 'MenuMy'
-}
-
-// https://www.sitepoint.com/delay-sleep-pause-wait/
-// https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch https://doka.guide/js/fetch/
-// https://learn.javascript.ru/fetch#zagolovki-zaprosa
-async function getMenu(url) {
-    let rez = 'MenuMy'
-    // let url = 'https://raw.githubusercontent.com/borisgra/cors/refs/heads/main/menu-git.js'
-    await fetch(url)
-        .then(response => response.text())
-        .then(result => rez = result)
-    // console.log(rez);
-    return rez
 }

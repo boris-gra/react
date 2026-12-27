@@ -1,0 +1,60 @@
+name: CI
+
+# Что проверяется: типы, линтер, тесты и сборка на чистой машине GitHub, плюс
+# сборка создаёт артефакт и не меняет файлы под контролем версий.
+#
+# Чего здесь НЕТ и почему:
+#  - развёртывание: это отдельный шаг (CD), выполняется вручную, чтобы ключи
+#    от облака оставались на машине разработчика. Секреты в GitHub не храним.
+
+on:
+  push:
+    branches: [greed]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: demo-agrid
+
+    steps:
+      - name: Получить код
+        uses: actions/checkout@v4
+
+      - name: Установить Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: demo-agrid/package-lock.json
+
+      - name: Установить зависимости
+        run: npm ci
+
+      - name: Проверка типов
+        run: npm run typecheck
+
+      - name: Линтер
+        run: npm run lint
+
+      - name: Тесты
+        run: npm test
+
+      - name: Сборка
+        run: npm run build
+
+      - name: Проверить, что сборка создала артефакт
+        run: test -f dist/index.html
+
+      - name: Проверка, что сборка не изменила исходники
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "Сборка изменила файлы под контролем версий:"
+            git status --short
+            exit 1
+          fi
