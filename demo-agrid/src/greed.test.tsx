@@ -2,6 +2,20 @@ import { render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Greed } from './greed';
 
+vi.mock('./menuLoader', () => ({
+  loadMenu: vi.fn(async () => (newGreed: (url: string, title: string) => void) => ({
+    label: 'menu',
+    items: [
+      {
+        label: 'Olympic winners',
+        callback: (_event: unknown, item: { label?: string }) => {
+          newGreed('https://www.ag-grid.com/example-assets/olympic-winners.json', item.label ?? '');
+        },
+      },
+    ],
+  })),
+}));
+
 describe('Greed', () => {
   beforeEach(() => {
     vi.spyOn(console, 'log').mockImplementation(() => {});

@@ -1,0 +1,217 @@
+name: Docker Hub
+
+# Сборка образа greed по Dockerfile-nginx и публикация в Docker Hub (borisgra/greed).
+#
+# Когда запускается:
+#  - на push в greed или menu-dsh — сначала проверки, потом сборка и публикация;
+#  - вручную — Actions → Docker Hub → Run workflow (когда workflow есть в default-ветке).
+#
+# Почему не workflow_run после CI, как в transfer-query: у репозитория default-ветка
+# flask, а workflow_run запускается только для workflow-файла из default-ветки.
+# Поэтому проверки (typecheck, lint, тесты) выполняются в этом workflow до публикации.
+#
+# Теги образа:
+#  - nginx-<N> — N = число коммитов первой линии (scripts/docker-tag.mjs), как у
+#    существующих образов borisgra/greed (nginx-94, nginx-99); то же число попадает
+#    в verCount в строке версии приложения;
+#  - latest — только для ветки greed (она развёрнута в Cloud Run).
+# Версия приложения передаётся в Dockerfile-nginx аргументами сборки из проверенного
+# коммита, поэтому не зависит от клонирования репозитория внутри образа.
+#
+# Что настроить один раз в GitHub (Settings → Secrets and variables → Actions):
+#  - DOCKERHUB_TOKEN    — access token Docker Hub с правами Read & Write (обязателен);
+#  - DOCKERHUB_USERNAME — имя пользователя Docker Hub; если не задан, используется borisgra.
+# Репозиторий borisgra/greed уже существует в Docker Hub.
+#
+# Секретов в репозитории нет: токен передаётся только через secrets GitHub.
+
+on:
+  push:
+    branches: [greed, menu-dsh]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-hub-${{ github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  REGISTRY: docker.io
+  IMAGE_NAME: borisgra/greed
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Получить код
+        uses: actions/checkout@v4
+
+      - name: Установить Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: demo-agrid/package-lock.json
+
+      - name: Установить зависимости
+        working-directory: demo-agrid
+        run: npm ci
+
+      - name: Проверка типов
+        working-directory: demo-agrid
+        run: npm run typecheck
+
+      - name: Линтер
+        working-directory: demo-agrid
+        run: npm run lint
+
+      - name: Тесты
+        working-directory: demo-agrid
+        run: npm test
+
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Получить код (полная история — для номера коммита в теге и версии)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Установить Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Определить версию и тег образа
+        id: version
+        working-directory: demo-agrid
+        run: |
+          echo "image_tag=$(node scripts/docker-tag.mjs)" >> "$GITHUB_OUTPUT"
+          echo "ver_count=$(git rev-list --first-parent --count HEAD)" >> "$GITHUB_OUTPUT"
+          echo "ver_short=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+          echo "ver_date=$(date '+%Y-%m-%d %H:%M')" >> "$GITHUB_OUTPUT"
+
+      - name: Подготовить Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Теги и метки образа
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=raw,value=${{ steps.version.outputs.image_tag }}
+            type=raw,value=latest,enable=${{ github.ref_name == 'greed' }}
+          labels: |
+            org.opencontainers.image.title=Greed
+            org.opencontainers.image.description=Greed for json — просмотр JSON в ag-grid
+
+      - name: Проверить наличие секрета DOCKERHUB_TOKEN
+        env:
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          if [ -z "${DOCKERHUB_TOKEN}" ]; then
+            echo "::error::Секрет DOCKERHUB_TOKEN не задан: Settings → Secrets and variables → Actions → New repository secret"
+            exit 1
+          fi
+
+      - name: Вход в Docker Hub
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ secrets.DOCKERHUB_USERNAME || 'borisgra' }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Собрать и опубликовать образ
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: ./demo-agrid
+          file: ./demo-agrid/Dockerfile-nginx
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            GIT=https://github.com/boris-gra/react.git
+            BRANCH=${{ github.ref_name }}
+            VER_COUNT=${{ steps.version.outputs.ver_count }}
+            VER_SHORT=${{ steps.version.outputs.ver_short }}
+            VER_DATE=${{ steps.version.outputs.ver_date }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          # Обычный манифест без attestation-индекса: проще для Cloud Run и pull по digest.
+          provenance: false
+
+      - name: Проверить опубликованный образ
+        env:
+          IMAGE_DIGEST: ${{ steps.build.outputs.digest }}
+          IMAGE_TAG: ${{ steps.version.outputs.image_tag }}
+        run: |
+          set -euo pipefail
+          IMAGE="${REGISTRY}/${IMAGE_NAME}@${IMAGE_DIGEST}"
+          docker pull "$IMAGE"
+          docker run -d --name greed-smoke -p 18080:3000 "$IMAGE"
+
+          ready=0
+          for _ in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:18080/ >/dev/null 2>&1; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+
+          if [ "$ready" -ne 1 ]; then
+            echo "Контейнер не ответил за 30 с:" >&2
+            docker logs greed-smoke >&2 || true
+            exit 1
+          fi
+
+          curl -fsS http://127.0.0.1:18080/ | grep -q '<title id="title">Greed for json</title>'
+          echo "главная страница отдаётся"
+
+          curl -fsS http://127.0.0.1:18080/menu-load.js | grep -q 'menuItemsData'
+          echo "меню отдаётся"
+
+          # N из тега nginx-<N> должен совпасть с verCount в собранном приложении.
+          COUNT="${IMAGE_TAG#nginx-}"
+          ASSET=$(curl -fsS http://127.0.0.1:18080/ | grep -oE 'assets/index-[^"]+\.js' | head -1)
+          if [ -z "$ASSET" ]; then
+            echo "Не найден JS-бандл в index.html" >&2
+            exit 1
+          fi
+          curl -fsS "http://127.0.0.1:18080/${ASSET}" | grep -q "ver 0.1.${COUNT} "
+          echo "версия в образе: ver 0.1.${COUNT} (совпадает с тегом)"
+
+          docker rm -f greed-smoke
+
+      - name: Убрать контейнер после проверки
+        if: always()
+        run: docker rm -f greed-smoke || true
+
+      - name: Итог в журнал запуска
+        if: always()
+        env:
+          IMAGE_TAGS: ${{ steps.meta.outputs.tags }}
+          IMAGE_DIGEST: ${{ steps.build.outputs.digest }}
+          IMAGE_TAG: ${{ steps.version.outputs.image_tag }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          {
+            echo "### Docker Hub"
+            echo ""
+            echo "- Коммит: \`${COMMIT_SHA}\`"
+            echo "- Тег образа: \`${IMAGE_TAG}\`"
+            echo "- Образ: \`${REGISTRY}/${IMAGE_NAME}\`"
+            echo "- Digest: \`${IMAGE_DIGEST}\`"
+            echo "- Теги:"
+            echo "${IMAGE_TAGS}" | sed 's/^/  - `/; s/$/`/'
+          } >> "$GITHUB_STEP_SUMMARY"

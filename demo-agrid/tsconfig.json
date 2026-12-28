@@ -15,7 +15,6 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
-    "allowJs": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
@@ -23,5 +22,5 @@
     "noEmit": true,
     "types": ["vite/client", "node", "vitest/globals"]
   },
-  "include": ["src", "public/menu-load.js", "vitest.config.ts"]
+  "include": ["src", "vitest.config.ts"]
 }

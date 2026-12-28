@@ -6,9 +6,9 @@ import {
   themeBalham,
   // themeQuartz,
 } from "ag-grid-community";
-import type { MenuItemData } from "mui-nested-menu";
 import { useEffect, useMemo, useState } from "react";
-import { menuItemsData } from "../public/menu-load";
+import { loadMenu } from "./menuLoader";
+import type { MenuItemsFactory } from "./menuLoader";
 import { returnJSON, dateComparator, Image_click, height, filterParams } from "./suplements";
 import { NestedDropdownImg } from "./NestedDropdownImg";
 import { currentDate, verCount, verShort } from "./version";
@@ -16,7 +16,6 @@ import { currentDate, verCount, verShort } from "./version";
 ModuleRegistry.registerModules([AllCommunityModule]);
 
 type GridRow = Record<string, unknown>;
-type NewGreed = (url: string, title: string) => void;
 
 // https://chromewebstore.google.com/search/CORS%20Unblock
 // "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe" --user-data-dir="f:\dir_session\css1" --disable-web-security --allow-file-access-from-files
@@ -26,7 +25,7 @@ type NewGreed = (url: string, title: string) => void;
 const version = `ver 0.1.${verCount} ${verShort} compile ${currentDate} start ${new Date().toISOString().substring(0, 16)}`
 const queryParams = new URLSearchParams(window.location.search);
 let urlJson = ""
-let menuItems: (newGreed: NewGreed) => MenuItemData = () => ({ label: "menu", items: [] });
+let menuItems: MenuItemsFactory = () => ({ label: "menu", items: [] });
 let gridApi: GridApi | undefined
 
 export const Greed = () => {
@@ -265,22 +264,16 @@ export const Greed = () => {
     function load_menu(menuUrl: string) {
         console.log('menuUrl='+menuUrl)
         setShowRemark(`Trying  load menu ${menuUrl.substring(0,10)} ...`)
-        if (process.env.NODE_ENV === "production")
-            import(menuUrl) // dynamic import
-                .then((module) => {
-                    menuItems = module.menuItemsData
-                    getUrlTitle()
-                    setShowRemark("")
-                })
-                .catch((error) => {
-                    console.log(`Error= ${error}`)
-                    setShowRemark("MENU:" + error)
-                });
-        else {
-            menuItems = menuItemsData // this 3 line for dev !!
-            getUrlTitle()
-            setShowRemark("")
-        }
+        loadMenu(menuUrl)
+            .then((factory) => {
+                menuItems = factory
+                getUrlTitle()
+                setShowRemark("")
+            })
+            .catch((error) => {
+                console.log(`Error= ${error}`)
+                setShowRemark("MENU:" + error)
+            });
     }
 
 };

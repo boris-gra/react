@@ -1,9 +1,9 @@
 #https://dev-mus.medium.com/how-to-deploy-a-vite-react-app-using-nginx-server-d7190a29d8cd
-FROM node:slim as build
+FROM node:22-slim AS build
 
 RUN apt-get update && apt-get install -y git
 
-ARG GIT="https://github.com/borisgra/react.git"
+ARG GIT="https://github.com/boris-gra/react.git"
 ENV GIT=$GIT
 ARG BRANCH="master"
 ENV BRANCH=$BRANCH
@@ -12,19 +12,27 @@ WORKDIR /app
 
 COPY package*.json ./
 
-RUN npm install
+RUN npm ci
 #RUN npm install --legacy-peer-deps
 
 COPY . .
 
-#https://stackoverflow.com/questions/35134713/disable-cache-for-specific-run-commands
-ADD "https://currentmillis.com/time/minutes-since-unix-epoch.php" skipcache
-RUN git clone --single-branch --branch $BRANCH $GIT /app-git
-
-WORKDIR /app-git
-RUN echo "export const verCount='$(git rev-list --first-parent --count HEAD)'"  > /app/src/version.tsx  && \
-    echo "export const verShort='$(git rev-parse --verify --short HEAD)'" >> /app/src/version.tsx && \
-    echo "export const currentDate='$(date '+%Y-%m-%d %H:%M')'" >> /app/src/version.tsx
+# Версия приложения. В GitHub Actions приходит аргументами сборки из проверенного
+# коммита; при ручной сборке без аргументов берётся из клона ветки (полная история
+# нужна для номера коммита).
+ARG VER_COUNT=""
+ARG VER_SHORT=""
+ARG VER_DATE=""
+RUN set -e; \
+    if [ -z "$VER_COUNT" ]; then \
+        git clone --single-branch --branch "$BRANCH" "$GIT" /app-git; \
+        VER_COUNT="$(git -C /app-git rev-list --first-parent --count HEAD)"; \
+        VER_SHORT="${VER_SHORT:-$(git -C /app-git rev-parse --verify --short HEAD)}"; \
+    fi; \
+    VER_DATE="${VER_DATE:-$(date '+%Y-%m-%d %H:%M')}"; \
+    printf "export const verCount='%s'\nexport const verShort='%s'\nexport const currentDate='%s'\n" \
+        "$VER_COUNT" "$VER_SHORT" "$VER_DATE" > /app/src/version.tsx; \
+    cat /app/src/version.tsx
 
 WORKDIR /app
 
@@ -52,4 +60,3 @@ CMD ["nginx", "-g", "daemon off;"]
 # vi /etc/nginx/conf.d/nginx-default.conf
 # nginx -t  # test nginx config
 # sudo systemctl reload nginx # nginx reload
-
