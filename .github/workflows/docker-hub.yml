@@ -3,18 +3,16 @@ name: Docker Hub
 # Сборка образа greed по Dockerfile-nginx и публикация в Docker Hub (borisgra/greed).
 #
 # Когда запускается:
-#  - на push в greed или menu-dsh — сначала проверки, потом сборка и публикация;
-#  - вручную — Actions → Docker Hub → Run workflow (когда workflow есть в default-ветке).
-#
-# Почему не workflow_run после CI, как в transfer-query: у репозитория default-ветка
-# flask, а workflow_run запускается только для workflow-файла из default-ветки.
-# Поэтому проверки (typecheck, lint, тесты) выполняются в этом workflow до публикации.
+#  - автоматически — после успешного завершения workflow «CI» для push в greed или
+#    menu-dsh (workflow_run: сначала проверки, потом публикация);
+#  - вручную — Actions → Docker Hub → Run workflow.
+# Прямой push Docker-сборку не запускает — только через CI.
 #
 # Теги образа:
 #  - nginx-<N> — N = число коммитов первой линии (scripts/docker-tag.mjs), как у
 #    существующих образов borisgra/greed (nginx-94, nginx-99); то же число попадает
 #    в verCount в строке версии приложения;
-#  - latest — только для ветки greed (она развёрнута в Cloud Run).
+#  - latest — только для ветки menu-dsh (default-ветка репозитория).
 # Версия приложения передаётся в Dockerfile-nginx аргументами сборки из проверенного
 # коммита, поэтому не зависит от клонирования репозитория внутри образа.
 #
@@ -26,7 +24,9 @@ name: Docker Hub
 # Секретов в репозитории нет: токен передаётся только через secrets GitHub.
 
 on:
-  push:
+  workflow_run:
+    workflows: ['CI']
+    types: [completed]
     branches: [greed, menu-dsh]
   workflow_dispatch:
 
@@ -34,7 +34,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: docker-hub-${{ github.ref_name }}
+  group: docker-hub-${{ github.event.workflow_run.head_branch || github.ref_name }}
   cancel-in-progress: false
 
 env:
@@ -42,46 +42,20 @@ env:
   IMAGE_NAME: borisgra/greed
 
 jobs:
-  check:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-
-    steps:
-      - name: Получить код
-        uses: actions/checkout@v4
-
-      - name: Установить Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: demo-agrid/package-lock.json
-
-      - name: Установить зависимости
-        working-directory: demo-agrid
-        run: npm ci
-
-      - name: Проверка типов
-        working-directory: demo-agrid
-        run: npm run typecheck
-
-      - name: Линтер
-        working-directory: demo-agrid
-        run: npm run lint
-
-      - name: Тесты
-        working-directory: demo-agrid
-        run: npm test
-
   publish:
-    needs: check
+    # workflow_run срабатывает и на упавший CI, и на pull_request — публикуем только
+    # успешный push в greed/menu-dsh либо ручной запуск.
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && (github.event.workflow_run.head_branch == 'greed' || github.event.workflow_run.head_branch == 'menu-dsh'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
     steps:
-      - name: Получить код (полная история — для номера коммита в теге и версии)
+      - name: Получить код (коммит, проверенный CI; полная история — для тега и версии)
         uses: actions/checkout@v4
         with:
+          # Для workflow_run github.sha — вершина default-ветки, а не обязательно тот
+          # коммит, который проверял CI; берём head_sha из события workflow_run.
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
           fetch-depth: 0
 
       - name: Установить Node
@@ -89,10 +63,13 @@ jobs:
         with:
           node-version: 22
 
-      - name: Определить версию и тег образа
+      - name: Определить ветку, версию и тег образа
         id: version
         working-directory: demo-agrid
+        env:
+          HEAD_BRANCH: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || github.ref_name }}
         run: |
+          echo "branch=$HEAD_BRANCH" >> "$GITHUB_OUTPUT"
           echo "image_tag=$(node scripts/docker-tag.mjs)" >> "$GITHUB_OUTPUT"
           echo "ver_count=$(git rev-list --first-parent --count HEAD)" >> "$GITHUB_OUTPUT"
           echo "ver_short=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
@@ -108,7 +85,7 @@ jobs:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           tags: |
             type=raw,value=${{ steps.version.outputs.image_tag }}
-            type=raw,value=latest,enable=${{ github.ref_name == 'greed' }}
+            type=raw,value=latest,enable=${{ steps.version.outputs.branch == 'menu-dsh' }}
           labels: |
             org.opencontainers.image.title=Greed
             org.opencontainers.image.description=Greed for json — просмотр JSON в ag-grid
@@ -141,7 +118,7 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
             GIT=https://github.com/boris-gra/react.git
-            BRANCH=${{ github.ref_name }}
+            BRANCH=${{ steps.version.outputs.branch }}
             VER_COUNT=${{ steps.version.outputs.ver_count }}
             VER_SHORT=${{ steps.version.outputs.ver_short }}
             VER_DATE=${{ steps.version.outputs.ver_date }}
@@ -203,11 +180,13 @@ jobs:
           IMAGE_TAGS: ${{ steps.meta.outputs.tags }}
           IMAGE_DIGEST: ${{ steps.build.outputs.digest }}
           IMAGE_TAG: ${{ steps.version.outputs.image_tag }}
-          COMMIT_SHA: ${{ github.sha }}
+          BRANCH: ${{ steps.version.outputs.branch }}
+          COMMIT_SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
         run: |
           {
             echo "### Docker Hub"
             echo ""
+            echo "- Ветка: \`${BRANCH}\`"
             echo "- Коммит: \`${COMMIT_SHA}\`"
             echo "- Тег образа: \`${IMAGE_TAG}\`"
             echo "- Образ: \`${REGISTRY}/${IMAGE_NAME}\`"
